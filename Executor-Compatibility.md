@@ -1,6 +1,6 @@
 # Executor Compatibility
 
-Lucent targets **supported Roblox executor environments**. It relies on some executor-only functions and degrades gracefully when they are missing. This page lists what it uses, in what order, and what happens without each function.
+Lucent targets **supported Roblox executor environments**. It relies on some executor-only functions and falls back when they are missing. This page lists what it uses, in what order, and what happens without each function.
 
 > [!NOTE]
 > Availability varies between executors. Lucent uses fallbacks wherever it can instead of assuming every executor offers the same functions.
@@ -17,7 +17,7 @@ The `ScreenGui` is placed in the safest spot the executor offers, tried in this 
 The GUI is created with a random 12-letter name, `ResetOnSpawn = false`, `IgnoreGuiInset = true`, the highest possible `DisplayOrder`, and no screen insets, so it covers the whole screen on top of everything.
 
 > [!WARNING]
-> This is as close to protection as an executor allows, but it is not complete protection. The blur effect also lives in `Lighting`, which the game can see.
+> This is as close to protection as an executor allows, but it is not complete protection. The blur effect is in `Lighting`, which the game can see.
 
 Roblox services are fetched through `cloneref` when available (and used directly otherwise).
 

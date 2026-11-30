@@ -2,14 +2,14 @@
 
 # Lucent Wiki
 
-**Lucent** is a customizable Roblox UI library with a modern **glass / glassmorphism** look, smooth animations, expandable vertical navigation, and independently managed components. It is built for **executor environments** and is organized so every system and element lives in its own small class file instead of one giant script.
+**Lucent** is a customizable Roblox UI library with a modern **glass / glassmorphism** look, smooth animations, expandable vertical navigation, and independently managed components. It is built for **executor environments** and is organized so every system and element has its own small class file instead of one giant script.
 
 > [!NOTE]
-> This wiki documents the **current state of the repository**: release **0.3.0**.
+> This wiki documents the **current state of the repository**: release **0.3.0** plus the **Unreleased** section of the changelog (the `Label` component). Anything that only exists in unreleased work is tagged **(Unreleased)**.
 
 ---
 
-## Tour
+## 30-second tour
 
 ```lua
 local Lucent = loadstring(game:HttpGet("https://raw.githubusercontent.com/corradedied/Lucent/main/src/init.lua"), "=Lucent")()
@@ -26,7 +26,7 @@ local aim = combat:AddSubTab({ Name = "Aim" })
 local visuals = combat:AddSubTab({ Name = "Visuals" })
 ```
 
-Press **Right Shift** to fade the menu in and out. Click a tab row to open its panel, drag panels by their headers, and click a panel header to fold it.
+Press **Right Shift** to fade the menu in and out. Click a tab row to open its floating panel, drag panels by their headers, and click a panel header to fold it.
 
 ---
 
@@ -37,14 +37,13 @@ Press **Right Shift** to fade the menu in and out. Click a tab row to open its p
 | Get a window on screen                           | [Getting Started](Getting-Started)                          |
 | Load Lucent from GitHub or a local folder        | [Loading Lucent](Loading-Lucent)                            |
 | Understand how the pieces fit together           | [Core Concepts](Core-Concepts)                              |
-| Look up every window option and method           | [Lucent API](Lucent-API), [Navigation Window](Navigation-Window) |
+| Look up every window option and method           | [Navigation Window](Navigation-Window), [Lucent API](Lucent-API) |
 | Add tabs, pages and text                         | [Tabs](Tabs), [Sub-Tabs](Sub-Tabs), [Labels](Labels)       |
 | Use icons, logos and custom images               | [Icons and Assets](Icons-and-Assets)                        |
 | Change colors, fonts, glass strength, shadows    | [Theming](Theming)                                          |
 | Build my own buttons, toggles and rows           | [Building Custom Elements](Building-Custom-Elements)        |
 | Avoid the common traps                           | [Edge Cases and Reminders](Edge-Cases-and-Reminders)        |
 | Fix something that is not working                | [Troubleshooting](Troubleshooting)                          |
-| Upgrade from 0.2.x                               | [Migration Guide](Migration-Guide)                          |
 
 ---
 
@@ -78,7 +77,7 @@ Buttons, toggles, sliders, dropdowns, inputs, color pickers, keybinds, dividers,
 > Helpful shortcuts and good habits.
 
 > [!IMPORTANT]
-> Things that will hurt you if you skip them.
+> Things that will bite you if you skip them.
 
 > [!WARNING]
 > Behavior that can break your script or leave something behind.

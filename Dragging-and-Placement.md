@@ -11,7 +11,7 @@ How windows move, how they are kept on screen, and where tab panels appear the f
 
 ### Smooth dragging
 
-Windows do not stick rigidly to the pointer. They **ease toward it** and glide to a stop after release.
+Windows do not stick right to the pointer. They **ease toward it** and come to a stop after release.
 
 | Setting | Meaning |
 | ------- | ------- |
@@ -28,14 +28,14 @@ window:SetDragSmoothing(nil)   -- back to the default
 print(window:GetDragSmoothing())
 ```
 
-This setting is shared by the core window and **every tab panel**, and it can be changed live (even mid-drag).
+This setting is shared by the core window and **every tab panel**, and it can be changed instantly (even mid-drag).
 
 Details of the motion:
 
 - Positions land on whole pixels.
 - Once the window is within half a pixel of its goal it snaps onto it and the animation stops.
 - A single long frame is limited to 1/20 s of movement, so a lag spike cannot throw a window across the screen.
-- If you move a window with `SetPosition` after a drag, your move wins and the drag animation stops.
+- If you move a window with `SetPosition` after a drag, your move takes priority and the drag animation stops.
 
 ### Enabling and disabling
 
@@ -79,7 +79,5 @@ tab.Panel:SetPosition(500, 120)
 Once a panel has a position (automatic or set by you), later opens reuse it.
 
 > [!IMPORTANT]
-> - Placement is computed from where the core window is **at the moment of opening**. Move the core window first and panels line up next to its new position.
+> - Placement is calculated from where the core window is **at the moment of opening**. Move the core window first and panels line up next to its new position.
 > - Placement assumes the **default** panel width. Panels widened with `Tab:SetWidth` can overlap neighbors; place them yourself if it matters.
-> - `Order` numbers are never reused, so removing tabs leaves gaps in the slots.
-> - The automatic sort-by-creation-order of existing panels is **not implemented yet**; it is on the [Roadmap](Roadmap).

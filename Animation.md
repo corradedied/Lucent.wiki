@@ -69,11 +69,11 @@ local tween = Animation.To(frame, "Glide", { Position = UDim2.fromOffset(40, 40)
 tween.Completed:Wait()
 ```
 
-**Conflict handling:** before starting, `To` cancels any tween still running on the **same property of the same instance**, so rapid state changes never fight each other. Tweens on *different* properties are left alone. A canceled tween leaves the property where it was, and the new tween starts from there.
+**Conflict handling:** before starting, `To` cancels any tween still running on the **same property of the same instance**, so rapid state changes never conflict. Tweens on *different* properties are left alone. A canceled tween leaves the property where it was, and the new tween starts from there.
 
 ### `Animation.Snap(instance, properties)`
 
-Sets the properties immediately, **after cancelling** running tweens on those properties.
+Sets the properties immediately, **after cancelling** in-progress tweens on those properties.
 
 ```lua
 Animation.Snap(frame, { Position = UDim2.fromOffset(0, 0) })
@@ -118,4 +118,4 @@ Animation.SetText(statusLabel, "Ready", true) -- no animation
 > - **Snaps cancel tweens; tweens cancel tweens.** If something seems to ignore your property change, a tween on that property may be overwriting it. Use `Animation.Snap`.
 > - **Tween completion signals** (`tween.Completed`) report `Enum.PlaybackState.Cancelled` when a conflicting tween replaced yours. Check the state if you do work on completion.
 > - **Destroyed instances** simply stop mattering; no cleanup is needed for the tween records.
-> - **Animation bookkeeping uses weak references**, so it never keeps an instance alive.
+> - **Animation bookkeeping uses weak references**, so it never keeps an instance alive longer than it has to.

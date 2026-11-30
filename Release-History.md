@@ -7,12 +7,12 @@ A summary of the repository's changelog. The full text is in [`CHANGELOG.md`](ht
 - **Label**, the first component (`src/Elements/Label.lua`). RichText on by default; methods `SetText`, `SetSize`, `SetWrap`, `SetVisible`, `Destroy` that animate by default. A hidden label no longer takes space.
 - **`Label:SetWrap`**: typing animation when wrapping turns off (deletes backwards, then `...`) and on (types back in).
 - **`Tab:CreateLabel`** and **`SubTab:CreateLabel`**, and `Lucent.Label` exposing the class. `Lucent.d.luau` gains the label types.
-- **Example.lua** gains a Labels tab.
+- **Example.lua** now has a Labels tab.
 
 ## 0.3.0 (11.29.2026)
 
-- **Breaking:** the core window is no longer created from `getgenv().LucentConfig` on load. `Lucent:CreateNavigation` builds it and returns it. See the [Migration Guide](Migration-Guide).
-- **Breaking:** window methods and re-exported signals live only on the returned window. `Lucent.Window` and `Lucent.Gui` were replaced by `Lucent.Navigation` / `Lucent:GetNavigation()` and `Window.Gui`.
+- **Breaking:** the core window is no longer created from `getgenv().LucentConfig` on load. `Lucent:CreateNavigation` builds it and returns it.
+- **Breaking:** window methods and re-exported signals are only on the returned window. `Lucent.Window` and `Lucent.Gui` were replaced by `Lucent.Navigation` / `Lucent:GetNavigation()` and `Window.Gui`.
 - Added `Window:CreateTab`, a `Window.Destroyed` signal, and `Window:Destroy` is safe to call twice.
 - **Smooth dragging** with `DragSmoothing` and `Window:SetDragSmoothing` / `GetDragSmoothing`.
 - **Cursor unlock** while the menu is open.

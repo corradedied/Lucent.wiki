@@ -18,7 +18,7 @@
 | **Compact** | Icons-only layout of the core window. |
 | **Glass** | The layered translucent look (fill, sheen, rim) used on panes. |
 | **Acrylic** | The panel surface plus the blurred backdrop. |
-| **Sheen / rim / specular** | Light-effect layers: top-lit gradient, fading border, bright top hairline. |
+| **Sheen / rim / specular** | Light-effect layers: top-lit gradient, fading border, bright top line. |
 | **Chip** | A small inset badge, for example a keybind label. |
 | **Accent** | The highlight color (`Theme` key `Accent`). |
 | **Backdrop** | The dark tint laid over the game while the menu is open. |
@@ -31,4 +31,4 @@
 | **Executor** | The environment that runs the script, providing functions such as `gethui` and `getcustomasset`. |
 | **Workspace** | The executor's file folder used by `readfile`, `writefile` and `getcustomasset`. |
 | **Cache folder** | Workspace folder for downloaded images (default `Lucent/cache`). |
-| **Unreleased** | Present in the repository's working copy and changelog but not yet in a tagged release. |
+| **Unreleased** | Present in the repository's local files and changelog but not yet in a tagged release. |

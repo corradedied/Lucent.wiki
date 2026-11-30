@@ -10,6 +10,7 @@ local Lucent = loadstring(game:HttpGet("https://raw.githubusercontent.com/corrad
 local window = Lucent:CreateNavigation({ Title = "My Script" })
 local main = window:CreateTab({ Name = "Main", Open = true })
 ```
+<img width="493" height="103" alt="image" src="https://github.com/user-attachments/assets/4f12b3b5-ffa0-48bb-bf60-ec080e9f8230" />
 
 ## 2. Load locally, fall back to GitHub
 
@@ -41,6 +42,7 @@ local window = Lucent:CreateNavigation({
 	},
 })
 ```
+<img width="1274" height="559" alt="image" src="https://github.com/user-attachments/assets/4c220c89-ff87-459f-96e6-9333b9dd0084" />
 
 ## 4. Tabs with icons and pages
 
@@ -56,7 +58,7 @@ local aim = combat:AddSubTab({ Name = "Aim" })
 local misc = combat:AddSubTab({ Name = "Misc", Select = true })
 ```
 
-## 5. Labels with live updates (Unreleased)
+## 5. Labels with automatic updates (Unreleased)
 
 ```lua
 local status = misc:CreateLabel("Status: <font color=\"rgb(73,230,133)\">ready</font>")
@@ -69,7 +71,7 @@ task.spawn(function()
 end)
 ```
 
-## 6. A small settings tab with custom rows
+## 6a. A small settings tab with custom rows
 
 ```lua
 local Theme, Glass = Lucent.Theme, Lucent.Glass
@@ -114,6 +116,7 @@ row(settings, "Toggle compact mode", function() window:ToggleCompact() end)
 row(settings, "Fold the core window", function() window:ToggleCollapsed() end)
 row(settings, "Reset theme", function() Theme.Reset() end)
 ```
+<img width="239" height="187" alt="image" src="https://github.com/user-attachments/assets/93524d9c-62fa-4332-8dee-e5e6dac15c09" />
 
 ## 6b. Frostier glass presets
 
@@ -225,7 +228,7 @@ window:CreateTab({ Name = "Visuals", Icon = "rbxassetid://6031094678" })
 window:SetCompact(false) -- text fades in, the window widens
 ```
 
-## 14. Pinning panels where you want them
+## 14. Positioning panels where you want them
 
 ```lua
 local tab = window:CreateTab({ Name = "Info" })
@@ -233,3 +236,4 @@ tab:SetWidth(300, false)
 tab.Panel:SetPosition(520, 100)
 tab:Open()
 ```
+<img width="794" height="150" alt="image" src="https://github.com/user-attachments/assets/36237aef-5c9b-49bb-9d53-4e53458f54e8" />

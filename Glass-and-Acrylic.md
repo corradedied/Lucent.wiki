@@ -6,14 +6,14 @@ Roblox has no per-element backdrop blur, so Lucent builds its frosted look from 
 
 ## Acrylic panels
 
-Every panel (the core window and each tab panel) is a `CanvasGroup`, which lets the whole panel fade as one piece. It is built from these layers, all driven by [theme keys](Theming):
+Every panel (the core window and each tab panel) is a `CanvasGroup`, which lets the whole panel fade as one piece. It is built from these layers, all configured by [theme keys](Theming):
 
 | Layer | Theme key | What it looks like |
 | ----- | --------- | ------------------ |
 | Fill | `Surface`, `SurfaceTransparency` | Translucent body; the blurred game shows through |
 | Sheen | `SheenTransparency` | White light pooling in the top-left corner |
 | Tint | `TintTransparency`, `Accent` | A faint accent bloom in the bottom-right corner |
-| Specular | `SpecularTransparency` | A bright hairline along the top edge |
+| Specular | `SpecularTransparency` | A bright line along the top edge |
 | Rim | `StrokeColor`, `StrokeTransparency` | 1 px border, bright at the top-left and fading away |
 | Shadow | `Shadow*` | Soft shadow sitting below the panel |
 
@@ -24,13 +24,13 @@ The background blur and dark backdrop that sit behind all panels are described o
 
 ### Things to know
 
-- **Content is clipped to the panel**, because `CanvasGroup` clips its children. Popups that need to overflow a panel (future dropdowns, for example) cannot simply extend past its edges.
+- **Content is clipped to the panel**, because `CanvasGroup` clips its children. Popups that need to overflow a panel (e.g. future dropdowns) cannot extend past its edges.
 - **The shadow is a separate image** that follows the panel's position, size, layer, visibility and fade. It is drawn from `lucent_glow.png`, so it needs `getcustomasset` (see [Icons and Assets](Icons-and-Assets#bundled-images)).
 - **The rim fades with the panel.** A `UIStroke` on a `CanvasGroup` is not affected by the group's transparency, so Lucent keeps them in sync itself.
 
 ## `Lucent.Glass`
 
-`Glass` makes any `GuiObject` look like a pane of glass and gives it hover, pressed and active states. It is what tab rows, sub-tabs and option rows use.
+`Glass` makes any `GuiObject` look like a pane of glass and gives it hover, pressed and active states. It's what tab rows, sub-tabs and option rows use.
 
 Each pane is built from:
 
@@ -53,9 +53,9 @@ glass:Destroy()
 | Option | Default | Description |
 | ------ | ------- | ----------- |
 | `Kind` | `"Raised"` | `"Raised"` is a light pane. `"Inset"` is a darker well for chips and inputs. |
-| `Accent` | `false` | When `true`, the **active** state turns accent-colored. When `false`, active simply becomes a step brighter. |
+| `Accent` | `false` | When `true`, the **active** state becomes accent-colored. When `false`, active simply becomes a step brighter. |
 | `Active` | `false` | Starting state. |
-| `Corner` | `8` (the theme's `RowCorner`) | Corner radius in pixels, used only when the object has no `UICorner` yet. An existing `UICorner` is respected. |
+| `Corner` | `8` (the theme's `RowCorner`) | Corner radius in pixels, used only when the object has no `UICorner` yet. |
 
 The handle exposes `Object`, `Kind`, `Accent`, `Sheen`, `Rim`, and the methods above.
 
@@ -65,7 +65,7 @@ What `Apply` does to your object:
 - Adds a `GlassSheen` frame and a `GlassRim` stroke as children.
 - Takes control of the object's `BackgroundColor3` and `BackgroundTransparency`.
 - Compensates for a `UIPadding` on the object so the sheen still covers the whole pane (and follows later padding changes).
-- Follows the theme live (`Glass*`, `Accent` and `Highlight` keys).
+- Follows the theme (`Glass*`, `Accent` and `Highlight` keys).
 - Cleans itself up when the object is destroyed.
 
 > [!IMPORTANT]
@@ -75,7 +75,7 @@ What `Apply` does to your object:
 
 ### `Glass.Interactive(button, options?) -> handle`
 
-`Apply` plus mouse wiring: hover on `MouseEnter`, hover off and unpress on `MouseLeave`, pressed on `MouseButton1Down`, released on `MouseButton1Up`.
+`Apply` plus mouse events: hover on `MouseEnter`, hover off and unpress on `MouseLeave`, pressed on `MouseButton1Down`, released on `MouseButton1Up`.
 
 ```lua
 local button = Instance.new("TextButton")

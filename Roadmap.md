@@ -1,11 +1,11 @@
 # Roadmap
 
 > [!WARNING]
-> Everything on this page is **planned and not implemented**, unless it is listed as available. It is here so you know what is coming and what the current API is leaving room for. The live board is on [Trello](https://trello.com/b/gkyggKTa/lucent-glassmorphic-ui-library).
+> Everything on this page is **planned and not implemented**, unless it is listed as available. It is here so you know what is coming and what the current API is leaving room for. The board is on [Trello](https://trello.com/b/gkyggKTa/lucent-glassmorphic-ui-library).
 
 ## Vision
 
-A modern acrylic / glass Roblox UI library, inspired by the vertical tab navigation of tools like Vape V4 but unrelated to it. Maximum flexibility: developers decide which elements to use, which tabs to create and which icon each tab uses. For performance and maintenance, **each element lives in its own class file**.
+A modern acrylic / glass Roblox UI library, inspired by the vertical tab navigation of tools like Vape V4 but unrelated to it. Maximum flexibility: developers decide which elements to use, which tabs to create and which icon each tab uses. For performance and maintenance, **each element has its own class file**.
 
 ## Components
 

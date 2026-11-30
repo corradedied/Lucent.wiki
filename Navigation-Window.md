@@ -6,18 +6,98 @@ The **navigation window** (class `Window`) is the object returned by `Lucent:Cre
 local window = Lucent:CreateNavigation({ Title = "My Script" })
 ```
 
-## Anatomy
+<img width="240" height="275" alt="image" src="https://github.com/user-attachments/assets/45248f86-149c-4e14-a68f-e31366d77e38" />
 
-```text
-┌──────────────────────────┐
-│ [logo]  Title            │  <- header (drag handle)
-│         Subtitle         │
-├──────────────────────────┤  <- divider
-│ [icon]  Combat        >  │  <- tab rows (click to open the panel)
-│ [icon]  Visuals       v  │     chevron turns down while a panel is open
-│ [icon]  Misc          >  │
-└──────────────────────────┘
+## Creating the window
+
+`Lucent:CreateNavigation(options?)` builds the window and returns it. It takes **one optional table**; every key is optional, so `Lucent:CreateNavigation()` works too.
+
+```lua
+local window = Lucent:CreateNavigation({
+	Title = "Prism",
+	Subtitle = "Beta build",
+	Logo = "Prism/assets/prism_logo.png",
+	LogoSize = 44,
+	Position = Vector2.new(24, 72),
+	Width = 260,
+	Compact = false,
+	Draggable = true,
+	DragSmoothing = 20,
+	UnlockCursor = true,
+	ToggleKey = Enum.KeyCode.Insert,
+	Visible = true,
+	Blur = true,
+	BlurSize = 26,
+	Theme = { Accent = Color3.fromRGB(255, 120, 170) },
+})
 ```
+
+### Options
+
+The last column is the method that changes the same setting after the window exists.
+
+#### Header
+
+| Option | Type | Default | Description | Change later with |
+| ------ | ---- | ------- | ----------- | ----------------- |
+| `Title` | `string` | `"Lucent"` | Header title. | `SetTitle` |
+| `Subtitle` | `string` | `nil` | Smaller text under the title. `nil` or empty hides it. | `SetSubtitle` |
+| `Logo` | icon source or `false` | `nil` | `nil` = the built-in Lucent mark, `false` = no logo, otherwise any [icon source](Icons-and-Assets). | `SetLogo` |
+| `LogoSize` | `number` | `40` | Logo size in pixels. | `SetLogoSize` |
+
+#### Layout
+
+| Option | Type | Default | Description | Change later with |
+| ------ | ---- | ------- | ----------- | ----------------- |
+| `Position` | `Vector2` | `Vector2.new(24, 72)` | Pixel position of the window's top-left corner, measured from the screen's top-left. | `SetPosition` |
+| `Width` | `number` | `240` | Width in pixels while not compact. | `SetWidth` |
+| `Compact` | `boolean` | `false` | Start in [compact mode](#compact-mode) (icons only). | `SetCompact` |
+
+#### Interaction
+
+| Option | Type | Default | Description | Change later with |
+| ------ | ---- | ------- | ----------- | ----------------- |
+| `Draggable` | `boolean` | `true` | Whether the **core window** can be dragged by its header. | `SetDraggable` |
+| `DragSmoothing` | `number` or `false` | `20` | How tightly windows follow the pointer while dragging. Higher is tighter; `0` or `false` drags instantly. Applies to the core window **and** every tab panel. | `SetDragSmoothing` |
+| `UnlockCursor` | `boolean` | `true` | Unlock and show the mouse while the menu is open, even in first person or shift lock. | `SetUnlockCursor` |
+| `ToggleKey` | `Enum.KeyCode`, `string` or `false` | `Enum.KeyCode.RightShift` | Hotkey that toggles the menu. A string is a `KeyCode` name such as `"Insert"`; `false` disables the hotkey. | `SetToggleKey` |
+
+#### Menu
+
+| Option | Type | Default | Description | Change later with |
+| ------ | ---- | ------- | ----------- | ----------------- |
+| `Visible` | `boolean` | `true` | Whether the menu starts shown. `false` creates it hidden. | `Show`, `Hide`, `SetVisible` |
+| `Blur` | `boolean` | `true` | Animated background blur while the menu is open. | `SetBlur` |
+| `BlurSize` | `number` | the theme's `BlurSize` (20) | Blur strength for this window. | `SetBlurSize` |
+
+#### Theme
+
+| Option | Type | Default | Description | Change later with |
+| ------ | ---- | ------- | ----------- | ----------------- |
+| `Theme` | table | `nil` | [Theme keys](Theming) applied before the window is built, so it is created with these colors. | `Lucent.Theme.Set` / `Apply` |
+
+### Option notes
+
+- **Unknown option names** don't error: Lucent warns (`Lucent: CreateNavigation ignored unknown option "Titel"`) and carries on, which catches typos. Passing anything other than a table or `nil` raises an error.
+- **`LogoSize`** is used as given at creation. `SetLogoSize` clamps to **16 to 96**, so stay inside that range in both places.
+- **`ToggleKey` strings** must be valid `Enum.KeyCode` names. An unknown name silently falls back to **Right Shift** without a warning.
+- **`Position`** is not clamped, so a position outside the screen is accepted.
+- **`Visible = false`** creates the window hidden: no blur and no cursor change. Reveal it with `window:Show()` or the toggle key.
+- **`Theme` values persist** in the shared theme, and `Lucent.Theme.Reset()` later restores the **library defaults**, not the values you passed here.
+- **Loader settings are not options.** `LocalPath`, `BaseUrl`, `AssetsPath`, `AssetsUrl` and `CacheFolder` belong to the loadstring call. See [Loading Lucent](Loading-Lucent#loader-options).
+
+### What construction does
+
+1. Checks that `options` is `nil` or a table.
+2. Warns about unknown option names.
+3. **Destroys the existing navigation window**, if there is one (see [Replacing and destroying](Lucent-API#replacing-and-destroying)).
+4. Applies `options.Theme` to the shared theme.
+5. Creates the `ScreenGui` in the safest parent the executor offers ([Executor Compatibility](Executor-Compatibility#where-the-interface-is-parented)).
+6. Builds the header, the tab list, the blur and the cursor and drag handling from your options.
+7. Shows the menu unless `Visible = false`.
+8. Stores the window as `Lucent.Navigation` and clears it again when the window's `Destroyed` signal fires.
+
+If building fails, the half-built GUI is removed and the original error is rethrown.
 
 The window is as tall as its header plus its tab list. When tabs are added or removed the window eases to its new height.
 
@@ -143,14 +223,7 @@ Details, timings and edge cases are on [Menu Visibility, Blur and Cursor](Menu-V
 | `GetList() -> Frame` | The frame that holds the tab rows. |
 | `PlaceTab(tab)` | Assigns a panel its first position. Called automatically when a tab is first opened. |
 
-`config` for `CreateTab`:
-
-| Key | Type | Default | Description |
-| --- | ---- | ------- | ----------- |
-| `Name` | `string` | required | Shown on the row and the panel header. A missing or non-string name raises `Lucent: AddTab expects { Name = string, Icon = ... }`. |
-| `Icon` | icon source | `nil` | Any [icon source](Icons-and-Assets). `nil` shows a lettered badge. |
-| `IconTint` | `boolean` | `true` | Whether the icon takes the text/accent color. Use `false` for full-color icons. |
-| `Open` | `boolean` | `false` | Opens the panel immediately. |
+`config` takes `Name`, `Icon`, `IconTint` and `Open`; each key is described on [Tabs](Tabs#creating-a-tab). A missing or non-string `Name` raises `Lucent: AddTab expects { Name = string, Icon = ... }`.
 
 ```lua
 local tab = window:CreateTab({ Name = "Combat", Icon = 6031094678, Open = true })
@@ -167,7 +240,7 @@ More on tabs: [Tabs](Tabs).
 
 > [!IMPORTANT]
 > - **Initial state does not fire events.** The first show during `CreateNavigation` and `Visible = false` happen before you hold the window, so connect your listeners and then read `window:IsVisible()`.
-> - **Toggle key ignores "processed" input.** Typing in a `TextBox` (including chat) or pressing a key the game already consumed will not toggle the menu. Only the key itself is checked: no mouse buttons, no modifier combinations.
+> - **Toggle key ignores "processed" input.** Typing in a `TextBox` (including chat) or pressing a key the game already processed will not toggle the menu. Only the key itself is checked: no mouse buttons, no modifier combinations.
 > - **One navigation window at a time.** Creating another destroys the first.
 > - **Use `RemoveTab`** to remove tabs so `window.Tabs` stays correct and `TabRemoved` fires.
 > - **Tab names are not unique.** `GetTab` returns the first match; renaming with `Tab:SetName` is what `GetTab` uses afterward.

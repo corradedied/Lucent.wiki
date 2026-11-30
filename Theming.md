@@ -1,6 +1,6 @@
 # Theming
 
-Every color, transparency, font and size Lucent uses lives in **one shared theme**. Components read from it and listen for changes, so you can restyle the interface **while it is running**.
+Every color, transparency, font and size Lucent uses is in **one shared theme**. Components read from it and listen for changes, so you can restyle the interface **while it's running**.
 
 ![Theme variants](https://github.com/user-attachments/assets/590a9441-4f01-447f-bdde-abf4cd7889a5)
 
@@ -52,7 +52,7 @@ You can also pass `Theme = { ... }` to `CreateNavigation`; it is applied before 
 | --- | ------- | ----------- |
 | `SheenTransparency` | `0.9` | Light that pools at the top-left of every panel. |
 | `TintTransparency` | `0.9` | Accent bloom in the bottom-right of every panel. `1` disables. |
-| `SpecularTransparency` | `0.55` | Bright hairline along the top edge of every panel. `1` disables. |
+| `SpecularTransparency` | `0.55` | Bright line along the top edge of every panel. `1` disables. |
 
 ### Glass panes (tab rows, sub-tabs, option rows, chips)
 
@@ -98,7 +98,7 @@ You can also pass `Theme = { ... }` to `CreateNavigation`; it is applied before 
 
 ## What each key affects
 
-| Key group | Updates live in |
+| Key group | Updates automatically in |
 | --------- | --------------- |
 | `Accent` | Panel bloom, logo and halo, open tab rows, indicator, sub-tab underline and glow, accent glass |
 | `Surface*`, `Stroke*`, `Sheen*`, `Tint*`, `Specular*` | Every panel (animated) |
@@ -151,7 +151,7 @@ Theme.Apply({ Font = Enum.Font.Code, FontBold = Enum.Font.Code })
 | `TitleSize`, `SubtitleSize` | `15`, `12` | Core window title and subtitle sizes |
 
 > [!WARNING]
-> Layout values are **not live**. Changing them does not fire `Changed` and does not resize anything that already exists. If you adjust one (for example `Theme.Layout.PanelWidth`), do it **before** calling `CreateNavigation`.
+> Layout values don't update automatically. Changing them does not fire `Changed` and does not resize anything that already exists. If you adjust one (e.g. `Theme.Layout.PanelWidth`), do it **before** calling `CreateNavigation`.
 
 ## Edge cases and reminders
 

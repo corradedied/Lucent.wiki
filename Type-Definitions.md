@@ -1,6 +1,4 @@
-# Type Definitions
-
-The repository ships **`Lucent.d.luau`**, a definitions file for the [Luau Language Server](https://github.com/JohnnyMorganz/luau-lsp). With it your editor gives you autocomplete, signature help and type checking for the whole Lucent API.
+The repository contains **`Lucent.d.luau`**, a definitions file for the [Luau Language Server](https://github.com/JohnnyMorganz/luau-lsp). With it your editor gives you autocomplete, signature help and type checking for the whole Lucent API.
 
 ## Setup (VS Code)
 
@@ -14,7 +12,7 @@ Add the path of the file to your `settings.json`, then reload the window:
 }
 ```
 
-Every type is a **global type prefixed with `Lucent`**, so nothing collides with Roblox's own types (Roblox already has a global `Animation` class, for example).
+Every type is a **global type prefixed with `Lucent`**, so nothing collides with Roblox's own types (e.g. Roblox already has a global `Animation` class).
 
 ## Using the types
 

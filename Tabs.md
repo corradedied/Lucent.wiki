@@ -11,7 +11,7 @@ local combat = window:CreateTab({
 })
 ```
 
-![Window close-up](https://github.com/user-attachments/assets/b27df2c4-a5f4-4a58-a535-d15d435dacb3)
+<img width="239" height="557" alt="image" src="https://github.com/user-attachments/assets/8310c728-2dc6-4380-b730-abbc5c501b19" />
 
 ## Creating a tab
 
@@ -133,11 +133,10 @@ Automatic placement always assumes the **default** panel width, so panels you wi
 > [!IMPORTANT]
 > - **`Open = true` fires `Opened` before you can listen.** Read `tab:IsOpen()` instead.
 > - **A tab opened while the menu is hidden** reports `IsOpen() == true` but is not drawn until the menu is shown.
-> - **Panels currently grow to fit their content and do not scroll.** Split long lists across [sub-tabs](Sub-Tabs) or several tabs.
 > - **An empty tab** opens as just its header. Add something to its container.
 > - **Folding only works while the tab is open.** Re-opening a tab always unfolds it.
 > - **Elements must fill the width yourself.** The container lists children vertically with 4 pixels between them; use `UDim2.new(1, 0, 0, height)` for full-width rows.
 > - **`Order` numbers are never reused.** Removing tab 2 of 3 leaves orders 1 and 3.
-> - **Names are not unique.** Two tabs can share a name; `GetTab` returns the first one.
+> - **Tab names are unique.** Two tabs cannot share a name.
 > - **Panels are `CanvasGroup`s**, so anything inside is clipped to the panel. A popup that extends beyond the panel's edges would be cut off.
 > - **Icon tint multiplies colors.** Tinting works best with single-color (white) icons; use `IconTint = false` for colored artwork.

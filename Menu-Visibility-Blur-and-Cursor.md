@@ -20,13 +20,13 @@ end)
 
 When the menu **hides**:
 
-1. The core window fades out (0.24 s) and its tab list **folds up into the header**.
+1. The core window fades out (0.24s) and its tab list **folds up into the header**.
 2. Every panel fades out, keeping its open and folded state.
-3. The blur and backdrop ease out (0.32 s) and the blur effect is then disabled.
+3. The blur and backdrop ease out (0.32s) and the blur effect is then disabled.
 4. The cursor is released.
 5. `VisibleChanged(false)` fires. Once the fade finishes the core window is made invisible.
 
-When it **shows**, the reverse happens: the tab list unfolds downward from the header while the window fades in (0.38 s), panels of open tabs fade in, the blur eases in (0.55 s), and the cursor is unlocked.
+When it **shows**, the reverse happens: the tab list unfolds downward from the header while the window fades in (0.38s), panels of open tabs fade in, the blur eases in (0.55s), and the cursor is unlocked.
 
 A request to show or hide while it is already in that state does nothing and fires no event.
 
@@ -41,7 +41,7 @@ print(window:GetToggleKey())          -- Enum.KeyCode or nil
 
 - The default is **Right Shift**.
 - Only the key itself is checked. Mouse buttons and key combinations are not supported.
-- Input that was already **processed** (typing in a TextBox, chat, a key the game consumed) is ignored.
+- Input that was already **processed** (e.g. typing in a TextBox or chat) is ignored.
 - An invalid `KeyCode` name falls back to Right Shift.
 
 > [!TIP]
@@ -71,15 +71,15 @@ Rules:
 - Strength is clamped to **0 to 56**.
 - `SetBlur(enabled)` without a size leaves any size override untouched.
 - The blur and the tint are **independent**: `Blur = false` removes only the blur; set `BackdropTransparency = 1` to remove the tint.
-- Theme changes to `BlurSize`, `BackdropTransparency` and `BackdropColor` apply live while the menu is open.
+- Theme changes to `BlurSize`, `BackdropTransparency` and `BackdropColor` apply automatically while the menu is open.
 - The effect has a random name and is created when first needed. If the game deletes it, Lucent creates it again the next time it is needed.
 
 > [!WARNING]
-> The **ScreenGui** is protected as well as the executor allows (see [Executor Compatibility](Executor-Compatibility)), but the **`BlurEffect` lives in `Lighting`** where the game can see it. Games that watch `Lighting` may react to it.
+> The **ScreenGui** is protected as well as the executor allows (see [Executor Compatibility](Executor-Compatibility)), but the **`BlurEffect` is in `Lighting`** where the game can see it. Games that watch `Lighting` may react to it.
 
 ## Cursor unlock
 
-With `UnlockCursor = true` (default), the mouse is unlocked and shown while the menu is open, so it works in first person and shift lock.
+With `UnlockCursor = true` (default), the mouse is unlocked and shown while the menu is open.
 
 ```lua
 window:SetUnlockCursor(false)
@@ -91,7 +91,6 @@ How it works:
 - When the menu opens, Lucent remembers the current mouse behavior and icon visibility.
 - On every frame, after the game's camera has run (last render priority), it forces the mouse to be free and visible.
 - When the menu closes (or the window is destroyed), the remembered behavior and visibility are restored immediately.
-- **Camera rotation still works:** if you press the right mouse button on the game area (not on the menu), Lucent steps aside while it is held so you can rotate the camera. Pressing on the menu never counts.
 - Turning `UnlockCursor` off while the menu is open releases the mouse right away; turning it on locks the behavior in when the menu is open.
 
 > [!IMPORTANT]

@@ -3,7 +3,7 @@
 > [!NOTE]
 > **(Unreleased)** The `Label` component is in the changelog's *Unreleased* section and in `src/Elements/Label.lua`. It becomes available on GitHub once that file and the matching changes are pushed.
 
-A **Label** is a piece of text for a tab or a page. It is Lucent's first component. **Roblox RichText is on by default**, so any label can use markup such as `<b>`, `<i>` or `<font color="...">`.
+A **Label** is a piece of text for a tab or a page. It's Lucent's first component. **Roblox RichText is on by default**, so any label can use markup such as `<b>`, `<i>` or `<font color="...">`.
 
 ## Creating labels
 

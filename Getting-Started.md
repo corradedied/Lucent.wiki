@@ -31,12 +31,12 @@ local combat = window:CreateTab({ Name = "Combat", Open = true })
 local misc = window:CreateTab({ Name = "Misc" })
 ```
 
-### What just happened
+### What this does
 
-1. `loadstring(...)()` ran Lucent's entry file. **Loading creates nothing on screen.** It returns the library table.
-2. `Lucent:CreateNavigation({...})` created the `ScreenGui`, built the **core window**, and returned it. Every option is optional.
-3. `window:CreateTab({...})` added a row to the core window **and** built a hidden floating panel for that tab. `Open = true` opens the panel right away.
-4. The menu is visible by default. Press the toggle key (**Right Shift**) to fade it out and back in.
+1. `loadstring(...)()` runs Lucent's entry file. **Loading creates nothing on screen.** It returns the library table.
+2. `Lucent:CreateNavigation({...})` creates the `ScreenGui`, builds the **core window**, and returns it. Every option is optional.
+3. `window:CreateTab({...})` adds a row to the core window **and** builds a hidden panel for that tab. `Open = true` opens the panel right away.
+4. The menu is made visible by default. The toggle key (**Right Shift**) can be used to fade it out and back in.
 
 ## Using the interface
 
@@ -60,7 +60,7 @@ The first sub-tab is selected automatically. See [Sub-Tabs](Sub-Tabs).
 
 ## Adding content
 
-Panels are empty until you put something in them. Lucent currently ships one ready-made element, the **Label (Unreleased)**:
+Panels are empty until you put something in them. Lucent currently only contains one element, the **Label (Unreleased)**:
 
 ```lua
 -- Shows on every page of the tab
@@ -96,7 +96,7 @@ Re-running your script is also safe: loading Lucent again automatically destroys
 > [!IMPORTANT]
 > - There is **one navigation window at a time**. Calling `CreateNavigation` again replaces the previous one (and all of its tabs).
 > - Give your own icon image files **unique names** (for example `prism_logo.png`), not generic ones like `logo.png`. See [Icons and Assets](Icons-and-Assets#naming-your-own-icon-files).
-> - `Open = true` and the initial visibility are applied **during** construction, so listeners you connect afterwards will not hear about them. Read the state with `tab:IsOpen()` and `window:IsVisible()` instead.
+> - `Open = true` and the initial visibility are applied **during** construction, so listeners you connect afterwards will not be affected. Read the state with `tab:IsOpen()` and `window:IsVisible()` instead.
 
 ## Next steps
 

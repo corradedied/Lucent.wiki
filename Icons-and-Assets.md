@@ -44,14 +44,14 @@ Lucent checks the source in this order and uses the first match:
 3. **String** (whitespace trimmed; empty is unusable):
    1. All digits: an asset id (`0` is unusable).
    2. `"lucent:logo"` (any case): the built-in logo from the bundled assets.
-   3. Starts with `rbxassetid://`, `rbxasset://`, `rbxthumb://` or `rbxgameasset://`: used as-is.
-   4. Starts with `http://` or `https://`: a `roblox.com/asset` link is used as-is; any other URL is downloaded into the cache and loaded with `getcustomasset`.
+   3. Starts with `rbxassetid://`, `rbxasset://`, `rbxthumb://` or `rbxgameasset://`: used as given.
+   4. Starts with `http://` or `https://`: a `roblox.com/asset` link is used as given; any other URL is downloaded into the cache and loaded with `getcustomasset`.
    5. A **registered name** (case-insensitive): resolved again using whatever it was registered as.
    6. Otherwise: a **workspace file path**, loaded with `getcustomasset` if the file exists.
 4. Anything else is unusable and shows the lettered badge.
 
 > [!IMPORTANT]
-> A registered name is checked **before** a file path. If you register a name that is also a real file path, the registration wins.
+> A registered name is checked **before** a file path. If you register a name that is also a real file path, the registration takes priority.
 
 ## Registering names
 
@@ -130,7 +130,7 @@ Requires `getcustomasset`, `writefile` and an HTTP method (`HttpGet`, or `reques
 
 ## Bundled images
 
-Lucent's own images live in the repository's `assets/` folder:
+Lucent's own images are in the repository's `assets/` folder:
 
 | File | Used for |
 | ---- | -------- |

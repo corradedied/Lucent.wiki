@@ -49,14 +49,14 @@ Keep each pull request focused on **one feature or fix** whenever possible.
 
 These are visible throughout the source:
 
-- **Tabs** for indentation; **PascalCase** for modules, classes, methods and public fields.
+- **Tabs** for indentation; **[PascalCase](https://pascal-case.com/#definition)** for modules, classes, methods and public fields.
 - Each file starts with a short comment explaining its job, then `local import = ...`, and returns its table or class.
 - Classes use `Class.new(...)` with a metatable (`Class.__index = Class`).
 - **`import`, not `require`.** Shared systems are loaded with `import("Systems/Theme")`. Never create circular imports.
 - Cleanup goes through a **Janitor** (`Janitor.new()`, `:Add(...)`, `:Cleanup()`), and events use the internal **Signal** class instead of `BindableEvent`.
-- Visual changes use `Animation.To` / `Animation.Snap` (never assign a property a tween may be driving) and accept an **`animate`** argument where it makes sense.
-- Colors, fonts and sizes come from **`Theme`**, and components listen to `Theme.Changed` so they update live.
-- Guard against use after destruction (`_destroyed` flags and tokens that cancel stale animations).
+- Visual changes use `Animation.To` / `Animation.Snap` (never assign a property a tween may be using) and accept an **`animate`** argument where it makes sense.
+- Colors, fonts and sizes come from **`Theme`**, and components listen to `Theme.Changed` so they update automatically.
+- Protect against use after destruction (`_destroyed` flags and tokens that cancel stale animations).
 - Executor-only functions are checked with `typeof(fn) == "function"` and given a fallback.
 
 ## Adding a new element
@@ -80,7 +80,7 @@ These are visible throughout the source:
 loadstring(readfile("Lucent/Example.lua"))()
 ```
 
-`Example.lua` loads the local copy when `lucent/src/init.lua` exists and falls back to GitHub otherwise. It exercises every option and API that exists today.
+`Example.lua` loads the local copy when `lucent/src/init.lua` exists and falls back to GitHub otherwise. It utilizes every option and API that currently exists.
 
 ## License
 

@@ -18,7 +18,7 @@ ScreenGui                       (one, created by Lucent:CreateNavigation)
             └── Page (xN)       <- subTab:GetContainer(), one visible at a time
 ```
 
-- The **core window** (`Window`) is the always-present hub. It lists every tab and owns menu visibility, blur and cursor handling.
+- The **core window** (`Window`) is the always-present vertical list. It lists every tab and owns menu visibility, blur and cursor handling.
 - A **tab** (`Tab`) links one **row** in the core window to one **panel** that floats elsewhere on screen.
 - A **sub-tab** (`SubTab`) is a page inside a panel. Only one page shows at a time.
 - A **container** is the Roblox `Frame` you parent your elements into. Tabs and sub-tabs each expose one with `GetContainer()`.

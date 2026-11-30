@@ -66,9 +66,6 @@ Where Lucent loads its own files from is decided **while the library loads, befo
 
 If you pass no table, Lucent falls back to `getgenv().LucentConfig` for these loader keys. If you pass a table, `LucentConfig` is **not** read at all (the two are never merged).
 
-> [!WARNING]
-> Window options such as `Title`, `Theme` or `ToggleKey` placed in `LucentConfig` (or in the loadstring table) are **no longer used** as of 0.3.0. Lucent prints a warning pointing you to `Lucent:CreateNavigation`. See the [Migration Guide](Migration-Guide).
-
 ## Where images come from
 
 Lucent's own images (`lucent_logo.png`, `lucent_glow.png`, and so on) are resolved in this order:

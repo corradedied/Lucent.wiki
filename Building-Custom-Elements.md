@@ -1,6 +1,6 @@
 # Building Custom Elements
 
-Lucent's component library is still growing (see the [Roadmap](Roadmap)). Until buttons, toggles and sliders ship, you can build your own with regular Roblox instances. Tabs and sub-tabs were designed for this: `GetContainer()` hands you the frame to build in, and `Lucent.Glass`, `Lucent.Theme`, `Lucent.Animation` and `Lucent.Icons` give your element the same look and feel.
+Lucent's component library is still growing (see the [Roadmap](Roadmap)). Until buttons, toggles and sliders are implemented, you can build your own with regular Roblox instances. Tabs and sub-tabs were designed for this: `GetContainer()` hands you the frame to build in, and `Lucent.Glass`, `Lucent.Theme`, `Lucent.Animation` and `Lucent.Icons` give your element the same look and feel.
 
 ## The rules of the container
 
@@ -159,7 +159,7 @@ Animation.SetText(button, "New text")
 
 Details are on [Animation](Animation).
 
-## Checklist for a well-behaved element
+## Checklist for a well-created element
 
 - [ ] Parented to `GetContainer()` with a full-width `Size`.
 - [ ] `Glass.Apply`/`Glass.Interactive` used on a plain `GuiObject` (no own `UIListLayout`), and background properties left to Glass.
@@ -167,8 +167,8 @@ Details are on [Animation](Animation).
 - [ ] Colors, fonts and sizes read from `Theme`, and `Theme.Changed` handled for the keys you use.
 - [ ] Connections disconnected when the element is destroyed.
 - [ ] Stays inside the panel (content is clipped).
-- [ ] State changes use `Animation.To` / `Animation.Snap` so tweens never fight.
-- [ ] Height changes are fine: the panel follows automatically.
+- [ ] State changes use `Animation.To` / `Animation.Snap` so tweens never conflict.
+- [ ] Height changes are fine: the panel updates automatically.
 
 > [!TIP]
 > Want your element to become a built-in component? Follow the steps in [Contributing](Contributing#adding-a-new-element). `Label` is the reference example.

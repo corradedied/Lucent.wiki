@@ -98,7 +98,7 @@ window.Destroyed:Once(function()
 end)
 ```
 
-## Example: a live status line
+## Example: an automatic status line
 
 ```lua
 local status = tab:CreateLabel("Menu: shown") -- (Unreleased) Label

@@ -33,7 +33,6 @@
 **Help**
 - [Edge Cases and Reminders](Edge-Cases-and-Reminders)
 - [Troubleshooting](Troubleshooting)
-- [Migration Guide](Migration-Guide)
 - [Glossary](Glossary)
 
 **Project**
