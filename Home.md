@@ -1,4 +1,4 @@
-![Lucent banner](https://github.com/user-attachments/assets/86108d81-5643-4c9b-8c67-d52e664a1d20)
+![Lucent banner](https://github.com/user-attachments/assets/3101db32-3e6c-4a37-b575-be4cd79cbebd)
 
 # Lucent Wiki
 
