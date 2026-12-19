@@ -30,7 +30,7 @@ Lucent separates several states that are easy to mix up:
 | State                    | Controlled by                                    | Effect |
 | ------------------------ | ------------------------------------------------ | ------ |
 | **Menu visible**         | `window:Show()`, `Hide()`, `Toggle()`, toggle key | Fades the core window **and** all open panels, eases the blur in or out, unlocks or releases the cursor. |
-| **Tab open**             | `tab:Open()`, `Close()`, clicking the row        | The panel is *logically* open. It is only drawn while the menu is also visible. |
+| **Tab open**             | `tab:Open()`, `Close()`, clicking the row        | The panel is *logically* open. It is only created while the menu is also visible. |
 | **Panel folded**         | `tab.Panel:SetCollapsed(true)`, clicking the panel header | The panel body folds up into its header. |
 | **Core window collapsed**| `window:SetCollapsed(true)`                      | The tab list folds up into the core window header. |
 
@@ -67,7 +67,8 @@ The library table you get from `loadstring(...)()` exposes only these members:
 | `Lucent.Icons`                 | Icon resolver, registry and icon objects: see [Icons and Assets](Icons-and-Assets) |
 | `Lucent.Animation`             | Tween presets and helpers: see [Animation](Animation) |
 | `Lucent.Glass`                 | Glass surfaces for custom elements: see [Glass and Acrylic](Glass-and-Acrylic) |
-| `Lucent.Label` **(Unreleased)**| The label class: see [Labels](Labels) |
+| `Lucent.Label`| The label class: see [Labels](Labels) |
+| `Lucent.Divider`| The divider class: see [Dividers](Dividers) |
 | `Lucent.Version`               | The library's version string |
 
 Internal systems (`Acrylic`, `Draggable`, `Cursor`, `Signal`, `Janitor`, `Container`, `Files`, `Config`, and so on) are **not** exported. You reach their effects through windows, tabs and the members above.
@@ -81,10 +82,12 @@ Internal systems (`Acrylic`, `Draggable`, `Cursor`, `Signal`, `Janitor`, `Contai
 
 Lucent objects own what they create and clean up after themselves using an internal **Janitor** (a list of connections, instances and callbacks cleaned together):
 
-- Destroying a **window** destroys its tabs, panels, blur, cursor handling and connections.
+- Destroying a **window** destroys its tabs, panels, blur, cursor handling, connections, and its `ScreenGui`.
+- Connections to `UserInputService`, `RunService` and the theme, running tweens and delayed calls are all released with the object that made them. The tooltip, a notification and a dialog also stop their own tweens when they go away.
+- A cleanup step that errors is reported with a warning and doesn't stop the rest of the cleanup.
 - Removing a **tab** destroys its row, its panel, and every sub-tab and element inside.
 - Removing a **sub-tab** destroys its button and page and everything on the page.
-- A **label** whose parent is destroyed releases itself automatically.
+- A **label** or **divider** whose parent is destroyed releases itself automatically.
 
 > [!WARNING]
 > Anything **you** create (extra connections, tweens, instances parented outside Lucent containers, listeners on `Lucent.Theme.Changed`) is yours to clean up. Hook the `Destroying` event of your element, or the window's `Destroyed` signal. See [Building Custom Elements](Building-Custom-Elements#cleaning-up).
@@ -103,6 +106,7 @@ Lucent names its instances so they are easy to find while debugging:
 | Sub-tab button  | `SubTab_<Name>` |
 | Sub-tab page    | `Page_<Name>` |
 | Label           | `Label` |
+| Divider         | `Divider` |
 
 ## Designed for executors
 

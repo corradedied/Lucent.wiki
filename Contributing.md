@@ -37,7 +37,7 @@ Keep each pull request focused on **one feature or fix** whenever possible.
 | ---- | -------------- |
 | `src/init.lua` | Entry point and module loader |
 | `src/Core` | Window, tabs, panels, sub-tabs, chevron |
-| `src/Elements` | Components (`Label`, more to come) |
+| `src/Elements` | Components (`Label`, `Divider`, `Toggle`, `Slider`, `Dropdowns`, etc.) |
 | `src/Systems` | Animation, acrylic, blur, glass, shadow, theme, signals, cleanup, dragging, cursor, config, services, container |
 | `src/Assets` | Icon resolution, executor file helpers, textures |
 | `assets` | Bundled images |
@@ -68,19 +68,27 @@ These are visible throughout the source:
 3. **`src/Core/Tab.lua` and `src/Core/SubTab.lua`**: add `Create<Name>` helpers that forward to `<Name>.new(self:GetContainer(), ...)`.
 4. **`Lucent.d.luau`**: add the types (`Lucent<Name>`, `Lucent<Name>Class`) and the new helper signatures.
 5. **`Example.lua`**: a tab or section that demonstrates every method.
-6. **`CHANGELOG.md`**: an entry under *Unreleased*.
+6. **`CHANGELOG.md`**: an entry in the changelog.
 7. **`README.md`** (and this wiki): usage and edge cases.
 
 > [!IMPORTANT]
-> Remember that **new files must be committed too**. Pushing the files that import a new module without the module itself breaks loading from GitHub.
+> Remember that **new files must be committed too**, and that `manifest.json` has to list them: it's regenerated whenever Lucent loads with `shared.LucentDev` on, so run your example once before committing. A file that is not in the manifest is never downloaded by users, so the library breaks for them even though it works for you.
 
 ## Running the example
 
 ```lua
-loadstring(readfile("Lucent/Example.lua"))()
+loadstring(readfile("lucent/Example.lua"))()
 ```
 
-`Example.lua` loads the local copy when `lucent/src/init.lua` exists and falls back to GitHub otherwise. It utilizes every option and API that currently exists.
+`Example.lua` sets `shared.LucentDev` and loads your files when `lucent/src/init.lua` exists, and loads like a user (installing from GitHub) otherwise.
+
+## Developing the loader
+
+- Set `shared.LucentDev` **before** the `loadstring` call to load your files instead of an installed copy. It also regenerates `manifest.json` (see [Loading Lucent](Loading-Lucent#developing-lucent)).
+- **Raise `VERSION` in `src/init.lua`** when users should get your changes. Installed copies are only replaced when it changes.
+- Measure what `SetQuality("Low")` saves on your computer: `loadstring(readfile("lucent/tools/QualityBenchmark.lua"))()` builds a 400-element window, alternates High and Low and prints the FPS, frame, GPU and CPU time. See [Performance and Quality](Performance-and-Quality#how-much-does-it-save).
+- Watch the loading panel without GitHub: `loadstring(readfile("lucent/tools/PreviewLoading.lua"))()` runs the real installer against your files into a throwaway folder.
+- Everything the loading panel needs must be importable before the panel exists. The manifest generator marks those files `"boot"` automatically by following the panel's `import(...)` calls, so a new module the panel imports is downloaded first.
 
 ## License
 

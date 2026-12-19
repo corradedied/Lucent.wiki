@@ -1,35 +1,34 @@
 # Labels
 
-> [!NOTE]
-> **(Unreleased)** The `Label` component is in the changelog's *Unreleased* section and in `src/Elements/Label.lua`. It becomes available on GitHub once that file and the matching changes are pushed.
+<img width="265" height="342" alt="labels 1" src="https://github.com/user-attachments/assets/2d7e7392-4a4d-44bf-ace7-0c8de1057543" />
+<img width="259" height="359" alt="labels 2" src="https://github.com/user-attachments/assets/b1aa65d7-4a71-45b5-bcf7-3d754fd38e70" />
 
 A **Label** is a piece of text for a tab or a page. It's Lucent's first component. **Roblox RichText is on by default**, so any label can use markup such as `<b>`, `<i>` or `<font color="...">`.
 
 ## Creating labels
 
 ```lua
--- Arguments: text (default nil), wrap (default true), size (default 14), visible (default true)
-local intro = tab:CreateLabel('[<font color="rgb(73, 230, 133)">Lucent</font>] every text component supports <b>Rich Text</b> by default!')
-local page = subTab:CreateLabel("Only shown on this page", true, 13)
-local custom = Lucent.Label.new(someFrame, "Any parent works too", false, 12, true)
+local intro = tab:AddLabel({
+	Text = '[<font color="rgb(73, 230, 133)">Lucent</font>] every text component supports <b>Rich Text</b> by default!',
+})
+local page = subTab:AddLabel({ Text = "Only shown on this page", Size = 13 })
+local custom = Lucent.Label.new(someFrame, { Text = "Any parent works too", Wrap = false, Size = 12 })
 ```
 
 | Where | What you get |
 | ----- | ------------ |
-| `tab:CreateLabel(...)` | A label in the tab's container: shown on **every** page. |
-| `subTab:CreateLabel(...)` | A label on one sub-tab's page. |
+| `tab:AddLabel(...)` | A label in the tab's container: shown on **every** page. |
+| `subTab:AddLabel(...)` | A label on one sub-tab's page. |
 | `Lucent.Label.new(parent, ...)` | A label in **any** Instance you choose. |
 
-### Arguments
+### Settings
 
-The arguments are **positional**, not a table.
-
-| # | Name | Default | Description |
-| - | ---- | ------- | ----------- |
-| 1 | `text` | `nil` (empty) | The text. RichText markup allowed. Non-strings are converted with `tostring`. |
-| 2 | `wrap` | `true` | `true` wraps long text onto more lines. `false` keeps one line and cuts it off with an ellipsis (`...`). |
-| 3 | `size` | `14` | Text size in pixels. Rounded and clamped to **1 to 100**. Must be a number or an error is raised. |
-| 4 | `visible` | `true` | Whether the label starts shown. |
+| Setting | Default | Description |
+| ------- | ------- | ----------- |
+| `Text` | `nil` (empty) | The text. RichText markup allowed. Non-strings are converted with `tostring`. |
+| `Wrap` | `true` | `true` wraps long text onto more lines. `false` keeps one line and cuts it off with an ellipsis (`...`). |
+| `Size` | `14` | Text size in pixels. Rounded and clamped to **1 to 100**. Must be a number or an error is raised. |
+| `Visible` | `true` | Whether the label starts shown. |
 
 `Label.new` raises an error if `parent` is not an `Instance`.
 
@@ -127,3 +126,11 @@ The animation lasts between about 0.22 and 0.9 seconds depending on how many cha
 > - **Measuring is asynchronous.** The old layout stays visible for a few milliseconds while the text is measured; do not rely on the label's height immediately after `SetWrap`.
 > - **Labels sit in the container's vertical list** with the same 4 pixel spacing as everything else, and they are top-left aligned.
 > - **Instance names are not unique.** Every label's `Root` is named `Label`.
+
+## Keybinds
+
+`Labels` can carry one or more keybinds: chain `:AddKeyPicker({ Name = "...", Default = "F", Mode = "Toggle" })` onto it. See [KeyPickers](KeyPickers). They can carry a color swatch too: chain `:AddColorpicker({ Default = Color3.new(1, 0, 0) })`. See [Colorpickers](Colorpickers).
+<img width="236" height="59" alt="image" src="https://github.com/user-attachments/assets/92c47c41-0649-45ba-8669-9dd16a67091f" />
+
+`Labels` can have a gear that opens a box of more elements: chain `:AddSettings({ Width = 220 })` onto it. See [Settings](Settings).
+<img width="234" height="59" alt="image" src="https://github.com/user-attachments/assets/5475c30b-65e0-4013-b4f8-566d0af9ca97" />

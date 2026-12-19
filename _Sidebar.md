@@ -12,7 +12,21 @@
 - [Navigation Window](Navigation-Window)
 - [Tabs](Tabs)
 - [Sub-Tabs](Sub-Tabs)
+- [Buttons](Buttons)
+- [Toggles](Toggles)
+- [Inputs](Inputs)
+- [Sliders](Sliders)
+- [Dropdowns](Dropdowns)
+- [KeyPickers](KeyPickers)
+- [Colorpickers](Colorpickers)
+- [Dependency Boxes](Dependency-Boxes)
 - [Labels](Labels)
+- [Images](Images)
+- [Notifications](Notifications)
+- [Dialogs](Dialogs)
+- [Settings](Settings)
+- [Dividers](Dividers)
+- [Search](Search)
 - [Events and Signals](Events-and-Signals)
 
 **Look and Feel**
@@ -20,6 +34,7 @@
 - [Icons and Assets](Icons-and-Assets)
 - [Animation](Animation)
 - [Glass and Acrylic](Glass-and-Acrylic)
+- [Performance and Quality](Performance-and-Quality)
 
 **Behavior**
 - [Menu Visibility, Blur and Cursor](Menu-Visibility-Blur-and-Cursor)
@@ -36,7 +51,5 @@
 - [Glossary](Glossary)
 
 **Project**
-- [Release History](Release-History)
-- [Roadmap](Roadmap)
 - [Contributing](Contributing)
 - [Gallery](Gallery)

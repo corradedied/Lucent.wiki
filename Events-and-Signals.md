@@ -101,7 +101,7 @@ end)
 ## Example: an automatic status line
 
 ```lua
-local status = tab:CreateLabel("Menu: shown") -- (Unreleased) Label
+local status = tab:AddLabel({ Text = "Menu: shown" }) -- Label
 
 window.VisibleChanged:Connect(function(visible)
 	status:SetText("Menu: " .. (visible and "shown" or "hidden"))

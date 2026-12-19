@@ -1,6 +1,8 @@
 # Building Custom Elements
 
-Lucent's component library is still growing (see the [Roadmap](Roadmap)). Until buttons, toggles and sliders are implemented, you can build your own with regular Roblox instances. Tabs and sub-tabs were designed for this: `GetContainer()` hands you the frame to build in, and `Lucent.Glass`, `Lucent.Theme`, `Lucent.Animation` and `Lucent.Icons` give your element the same look and feel.
+<img width="1262" height="569" alt="image" src="https://github.com/user-attachments/assets/72869d01-b5dc-42e6-b851-837f4fa7d03b" />
+
+Lucent allows you to build your own components with regular Roblox instances. Tabs/sub-tabs were designed for this: `GetContainer()` return the frame you can build in, and `Lucent.Glass`, `Lucent.Theme`, `Lucent.Animation` and `Lucent.Icons` give your element the same look and feel.
 
 ## The rules of the container
 
@@ -28,7 +30,7 @@ local function createButton(container, text, callback)
 	button.Name = "Button"
 	button.Size = UDim2.new(1, 0, 0, 30)
 	button.AutoButtonColor = false
-	button.Font = Theme.Get("Font")
+	button.FontFace = Theme.Get("Font")
 	button.Text = text
 	button.TextSize = 13
 	button.TextColor3 = Theme.Get("Text")
@@ -67,7 +69,7 @@ local function createToggle(container, text, default, callback)
 	button.Name = "Toggle"
 	button.Size = UDim2.new(1, 0, 0, 30)
 	button.AutoButtonColor = false
-	button.Font = Theme.Get("Font")
+	button.FontFace = Theme.Get("Font")
 	button.Text = text
 	button.TextSize = 13
 	button.TextColor3 = Theme.Get("Text")
@@ -128,7 +130,7 @@ local connection = Theme.Changed:Connect(function(key)
 	if key == "Text" then
 		Lucent.Animation.To(button, "Smooth", { TextColor3 = Theme.Get("Text") })
 	elseif key == "Font" then
-		button.Font = Theme.Get("Font")
+		button.FontFace = Theme.Get("Font")
 	end
 end)
 ```

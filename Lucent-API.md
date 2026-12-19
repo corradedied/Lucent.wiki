@@ -6,6 +6,8 @@ Everything on the library table returned by `loadstring(...)()`, plus the full l
 local Lucent = loadstring(game:HttpGet("https://raw.githubusercontent.com/corradedied/Lucent/main/src/init.lua"), "=Lucent")()
 ```
 
+The first run installs Lucent and shows a loading panel; see [Loading Lucent](Loading-Lucent).
+
 ## Members
 
 | Member | Type | Description |
@@ -15,8 +17,24 @@ local Lucent = loadstring(game:HttpGet("https://raw.githubusercontent.com/corrad
 | `Icons` | table | Icon resolver, name registry and the icon object. See [Icons and Assets](Icons-and-Assets). |
 | `Animation` | table | Tween presets plus `To`, `Snap` and `SetText`. See [Animation](Animation). |
 | `Glass` | table | `Apply`, `Interactive`, `Chip` and `FadeDivider` for custom elements. See [Glass and Acrylic](Glass-and-Acrylic). |
-| `Label` **(Unreleased)** | class | `Label.new(parent, text, wrap, size, visible)`. See [Labels](Labels). |
-| `Navigation` | `Window?` | The current core window; `nil` before `CreateNavigation` and after it is destroyed. |
+| `Assets` | table | The built-in Lucent images: `Path(name)` is their workspace path, `Get(name)` a content id. See [Icons and Assets](Icons-and-Assets#bundled-images). |
+| `Label` | class | `Label.new(parent, config)`. See [Labels](Labels). |
+| `Dropdown` | class | `Dropdown.new(parent, config)` and `Dropdown.Divider(title)`. See [Dropdowns](Dropdowns). |
+| `DropdownDivider` | function | `Lucent:DropdownDivider(title)`: a divider entry for dropdown `Values`. |
+| `KeyPicker` | class | `KeyPicker.new(host, config)`. Toggles, buttons and labels have `:AddKeyPicker(config)`. See [KeyPickers](KeyPickers). |
+| `Colorpicker` | class | `Colorpicker.new(host, config)`. Toggles and labels have `:AddColorpicker(config)`, tabs/sub-tabs and boxes add its own row. See [Colorpickers](Colorpickers). |
+| `KeybindMenu`, `KeybindFrame` | object, Instance | The floating list of every keybind, made by `CreateNavigation`. See [KeyPickers](KeyPickers#the-keybind-menu). |
+| `DependencyBox` | class | `DependencyBox.new(parent, config)`. Tabs/sub-tabs and boxes have `:AddDependencyBox(config)` and every element config takes `DependsOn`. See [Dependency Boxes](Dependency-Boxes). |
+| `ToggleKeybindMenu` | function | `Lucent:ToggleKeybindMenu(visible?)` shows or hides the Keybind Menu. |
+| `Slider` | class | `Slider.new(parent, config)`. See [Sliders](Sliders). |
+| `Input` | class | `Input.new(parent, config)`. See [Inputs](Inputs). |
+| `Toggle` | class | `Toggle.new(parent, config)`. See [Toggles](Toggles). |
+| `Button` | class | `Button.new(parent, config)`. See [Buttons](Buttons). |
+| `SetQuality` / `GetQuality` | function | `Lucent:SetQuality("Low")` or `("High")` enables or disables expensive effects for every window. About 11% fewer UI objects and 7-14% less GPU time in the measured case. See [Performance and Quality](Performance-and-Quality#how-much-does-it-save). |
+| `Notify` | function | `Lucent:Notify(config)` shows a notification. Also `SetNotifySide`, `SetNotifyCap`, `SetNotifyPriority` and `SetNotifyCloseMethod` (each with a `Get`) and `ClearNotifications`. `Lucent.Notification` and `Lucent.Notifier` are the class and the manager. See [Notifications](Notifications). |
+| `Image` | class | `Image.new(parent, config)`. Tabs/sub-tabs and dependency boxes also have `:AddImage(config)`. See [Images](Images). |
+| `Divider` | class | `Divider.new(parent, config)`. See [Dividers](Dividers). |
+| `Navigation` | `Window?` | The current core window. `nil` before `CreateNavigation` and after it's destroyed. |
 
 ## Methods
 
@@ -48,7 +66,7 @@ print(Lucent.Navigation == second) --> true
 ```
 
 > [!IMPORTANT]
-> Objects you kept from a destroyed window (tabs, sub-tabs, labels) are dead. Do not reuse them after the window is replaced or destroyed. Connect to `window.Destroyed` if you need to react.
+> Objects you kept from a destroyed window (tabs/sub-tabs, labels, dividers) are dead. Don't reuse them after the window is replaced or destroyed. Connect to `window.Destroyed` if you need to react.
 
 ## Reading state
 

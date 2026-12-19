@@ -1,83 +1,108 @@
 # Loading Lucent
 
-Lucent is a folder of small Luau files. The entry file, `src/init.lua`, downloads or reads the others on demand. This page explains every way to load it and every loader setting.
+Lucent installs itself. The first time it loads, it downloads its modules and images into your executor workspace and shows a loading panel while it does. Every later load reads those local files, so the roughly 30 HTTP requests (and the compile of a script fetched over the network) are gone from every run after the first.
 
-## The three ways to load
-
-### 1. From GitHub (default)
+There is nothing to configure. This is the whole setup:
 
 ```lua
 local Lucent = loadstring(game:HttpGet("https://raw.githubusercontent.com/corradedied/Lucent/main/src/init.lua"), "=Lucent")()
 ```
 
-Every module is fetched from `https://raw.githubusercontent.com/corradedied/Lucent/main/src/`. Images are downloaded on first use into a cache folder in your executor workspace (needs `getcustomasset` and `writefile`).
+## What happens on each run
 
-### 2. From a local folder
+| Situation | What Lucent does | HTTP requests |
+| --------- | ---------------- | ------------- |
+| **First run** (no `LucentLib` folder) | Downloads every file with a loading panel on screen, then loads from disk. | `init.lua`, the installer, `manifest.json`, then each file (about 33 requests, around 175 KB) |
+| **Later runs** | Checks the installed files and loads from disk. No panel. | Only `init.lua` (none if you [read the installed files yourself](#loading-with-no-network-at-all)) |
+| **A new version** | Downloads the files again with a panel that says *Updating*, removes files the new version no longer has. | Same as a first run |
+| **An incomplete install** (a file was deleted, a download was interrupted) | Treated like a first run. | Same as a first run |
+| **[`shared.LucentDev`](#developing-lucent) is on** | Reads your local Lucent files. Nothing is downloaded or installed. | None |
 
-Copy the repository into your executor workspace so you have `Lucent/src/init.lua`, then:
+The installed files counts as current when the version stored in `LucentLib/manifest.json` equals `Lucent.Version` **and** every file listed in it still exists. Checking that costs one `isfile` call per installed file.
 
-```lua
-local Lucent = loadstring(readfile("Lucent/src/init.lua"), "=Lucent")({
-	LocalPath = "Lucent/src", -- the folder that contains init.lua and Core/, Systems/, ...
-})
+## The loading panel
+
+While Lucent installs, a glass panel appears at the **top-middle of the screen**. It uses the same acrylic surface, theme colors, logo and glow as every Lucent window, and displays:
+
+- **The percentage** of the download that is finished (weighted by file size, so the larger files count for more) and a progress bar that fills with it.
+- **A status line**: *First-time setup* or *Updating to 0.6.0*, and how many files are done (for example `12/29`).
+- **The file being downloaded** right now, at the bottom left.
+- **The estimated time left**, at the bottom right. It appears after a few files have arrived, from the average speed so far.
+
+The panel cannot show anything until the files it's made of exist, so those (the *boot* files: the theme, the acrylic surface, the animation system, the logo and glow images and the panel itself) are downloaded first. On a normal connection, that takes a moment and the panel then appears part-way through.
+
+When the last file arrives, the panel shows **Ready**, counts up to 100% and fades out by itself while your script carries on.
+
+If a file cannot be downloaded (three attempts), the panel turns red, shows **Setup failed** and the reason, and removes itself after a few seconds. Lucent then raises the same message as an error. Nothing is marked as installed in that case, so the next run tries again from the start.
+
+> [!NOTE]
+> Every downloaded file is checked before it's kept: it has to match the SHA-256 listed for it in `manifest.json`, a `.lua` file has to compile and a `.png` has to be have a correct image binary. An error page, a half-finished or a swapped download is retried instead of being installed.
+>
+> On every later load, Lucent checks the installed files against the manifest before running any of them: each one has to exist and have the listed size, and, on executors with a native `crypt.hash`, the listed SHA-256 too. A file that doesn't match makes the installer run again and replace it. (The manifest and `init.lua` come from the same repository, so this prevents damaged, cut-off and mixed-up files. To also prevent changes to the repository itself, load `init.lua` from a commit URL instead of `main`.)
+
+Modules are loaded when they're first needed: the Dropdown, Slider, Input, Image, KeyPicker, Colorpicker, Dependency Box elements, and Dialogs are only compiled by the first call that uses them, so a script that only has toggles and buttons starts faster. The search jump effect (`Spotlight`) is loaded the first time a result is used. The glass, panel and blur modules are always loaded because every window needs them. On low-end devices [`SetQuality("Low")`](Performance-and-Quality) makes them draw less.
+
+## Where the files go
+
+```text
+<executor workspace>/
+└── LucentLib/
+    ├── manifest.json     what was installed - written last, so its presence means the install finished
+    ├── src/              init.lua and every module (Core/, Systems/, Assets/, Elements/)
+    ├── assets/           lucent_logo.png, lucent_glow.png, lucent_transparency.png
+    └── cache/            images downloaded from https:// icon URLs - only created when needed
 ```
 
-### 3. Local first, GitHub as a fallback
+## Loading with no network at all
 
-This is the pattern `Example.lua` uses:
+The one-liner still fetches `init.lua` each time (a single small request) because that's how Lucent identifies which version is current. To skip even that, read the installed files and fall back to GitHub only when it's missing:
 
 ```lua
-local isLocal = isfile("Lucent/src/init.lua")
-
-local loader, loadError = loadstring(
-	isLocal and readfile("Lucent/src/init.lua")
+local Lucent = loadstring(
+	isfile("LucentLib/src/init.lua") and readfile("LucentLib/src/init.lua")
 		or game:HttpGet("https://raw.githubusercontent.com/corradedied/Lucent/main/src/init.lua"),
 	"=Lucent"
-)
-assert(loader, loadError) -- loadstring returns nil plus a message when the source does not compile
-
-local Lucent = loader(isLocal and { LocalPath = "Lucent/src" } or nil)
+)()
 ```
 
-> [!TIP]
-> The second argument of `loadstring`, `"=Lucent"`, sets the chunk name. Lucent also names every module it loads (`=Lucent/Core/Window`, and so on), so errors show exactly which file they came from.
-
-## Loader options
-
-Where Lucent loads its own files from is decided **while the library loads, before any window exists**. That is why these settings are passed to the **loadstring call**, not to `CreateNavigation`. Every key is optional.
-
-| Key           | Type   | Default                                         | Meaning |
-| ------------- | ------ | ----------------------------------------------- | ------- |
-| `LocalPath`   | string | `nil`                                           | Executor workspace folder that holds the modules (for example `"Lucent/src"`). When set, modules are read with `readfile` and nothing is downloaded. |
-| `BaseUrl`     | string | `https://raw.githubusercontent.com/corradedied/Lucent/main/src/` | Raw URL the modules are downloaded from. **Must end with a slash.** Ignored when `LocalPath` is set. |
-| `AssetsPath`  | string | derived from `LocalPath`                        | Workspace folder holding the repository's `assets/` images. |
-| `AssetsUrl`   | string | derived from `BaseUrl`, else the GitHub `assets/` URL | Raw URL the bundled images are downloaded from. |
-| `CacheFolder` | string | `"Lucent/cache"`                                | Workspace folder for downloaded icons and downloaded bundled images. |
-
-### How `AssetsPath` and `AssetsUrl` are derived
-
-- **`AssetsPath`**: take `LocalPath`, remove a trailing `src`, and append `assets`. So `"Lucent/src"` becomes `"Lucent/assets"`. If your `LocalPath` does **not** end in `src` (for example `"MyFolder/lib"`), the result is `"MyFolder/lib/assets"`, so pass `AssetsPath` yourself.
-- **`AssetsUrl`**: if `BaseUrl` ends in `src/`, that part is swapped for `assets/`. Otherwise the default GitHub assets URL is used.
-
 > [!IMPORTANT]
-> `BaseUrl` is joined to module paths with plain concatenation, so a missing trailing slash produces broken URLs such as `.../srcSystems/Config.lua`.
+> This copy **never updates by itself**, because the `init.lua` it runs is the installed one. Delete the `LucentLib` folder to install the latest version on the next run.
 
-### Passing a table versus `LucentConfig`
+## Updating and reinstalling
 
-If you pass no table, Lucent falls back to `getgenv().LucentConfig` for these loader keys. If you pass a table, `LucentConfig` is **not** read at all (the two are never merged).
+- **Updating** happens by itself with the one-liner: when the `init.lua` fetched from GitHub has a different version than the installed files, Lucent installs the new files.
+- **Reinstalling** (a clean slate, or you suspect a broken file): delete the `LucentLib` folder. The next run is a first run.
+- **Cached icon downloads** get saved in `LucentLib/cache` and don't get removed on updates. They're never refreshed on their own - see [Icons and Assets](Icons-and-Assets#url-icons-and-the-cache).
 
-## Where images come from
+## Developing Lucent
 
-Lucent's own images (`lucent_logo.png`, `lucent_glow.png`, and so on) are resolved in this order:
+If you are working on Lucent itself, you don't want to load installed copy. You want your edits to be used. Set `shared.LucentDev` **before** the `loadstring` call:
 
-1. `AssetsPath/<file>` in your workspace, if it exists.
-2. `CacheFolder/<file>`, if it was downloaded earlier.
-3. Downloaded from `AssetsUrl` into `CacheFolder/<file>`, then loaded with `getcustomasset`.
+```lua
+shared.LucentDev = true            -- the "Lucent" folder of the workspace contains all the Lucent library files
+-- or point it at another folder that has Lucent's files:
+shared.LucentDev = "projects/lucent"
 
-Step 3 yields in a background thread, so on a first run glows, shadows and the logo can appear a moment after the menu does.
+local Lucent = loadstring(readfile("lucent/src/init.lua"), "=Lucent")()
+```
 
-> [!IMPORTANT]
-> **Cached files are reused and never refreshed automatically.** If a bundled image changes upstream (or you want a clean slate), delete the files in your cache folder (default `Lucent/cache`).
+With it on:
+
+- Modules and images are read from the local files with `readfile`. Nothing is downloaded, nothing is installed, and there is no loading panel.
+- `LucentLib` isn't touched.
+- `manifest.json` in the files is regenerated on every load (requres needs `listfiles`. The file is only rewritten when something changed). Commit it together with your changes: **a file that isn't listed in the manifest is never downloaded by users.** `tools/Manifest.lua` is the generator, and you can run it manually: `loadstring(readfile("lucent/tools/Manifest.lua"))("lucent")`.
+- The bundled images are read from the local files `assets/` folder and a missing file is simply missing. Nothing of the library is downloaded. (`https://` icons that your own script asks for are still downloaded and cached in `LucentLib/cache`.)
+
+A few more rules for contributors:
+
+- **Bump `VERSION` in `src/init.lua`** whenever users should receive your changes. Installed files are only replaced when the version changes, and `manifest.json` has to be set to that same version.
+- **`tools/QualityBenchmark.lua`** measures [`SetQuality("Low")`](Performance-and-Quality#how-much-does-it-save) saves on your computer: `loadstring(readfile("lucent/tools/QualityBenchmark.lua"))()`.
+- **`tools/PreviewLoading.lua`** runs the real installer against your local files, into a throwaway/temporary folder and with every download slowed down, so you can watch the loading panel without GitHub: `loadstring(readfile("lucent/tools/PreviewLoading.lua"))()`. The optional arguments are is the folder and the seconds each download takes.
+- Leave `shared.LucentDev` **unset** (`nil`) in anything you hand to other people. It's a developer toggle, not a setting.
+
+## Executors without file functions
+
+Installing needs `readfile`, `isfile`, `writefile`, `makefolder`, and `isfolder`. Without them, Lucent prints a warning and falls back to downloading from GitHub on every load, nothing is saved, and the bundled images are unavailable (the logo shows as a dot, and shadows and glows are not drawn). See [Executor Compatibility](Executor-Compatibility).
 
 ## Re-executing your script
 
@@ -87,32 +112,17 @@ The library registers itself as `getgenv().Lucent` (or `_G.Lucent` when `getgenv
 
 ## What loading does and does not do
 
-- **Does:** fetch/compile modules, register `getgenv().Lucent`, return the library table.
-- **Does not:** create any `ScreenGui`, window, blur or cursor change. That only happens when you call `Lucent:CreateNavigation`.
-
-## Folder layout when running locally
-
-```text
-<executor workspace>/
-└── Lucent/
-    ├── src/
-    │   ├── init.lua
-    │   ├── Assets/    Files.lua, Icons.lua, Textures.lua
-    │   ├── Core/      Window.lua, Tab.lua, TabButton.lua, TabPanel.lua, SubTab.lua, Chevron.lua
-    │   ├── Elements/  Label.lua
-    │   └── Systems/   Acrylic, Animation, Blur, Config, Container, Cursor, Draggable,
-    │                  Glass, Janitor, Services, Shadow, Signal, Theme
-    ├── assets/        lucent_logo.png, lucent_glow.png, ...
-    └── cache/         created automatically for downloaded images
-```
-
-> [!TIP]
-> Pick one capitalization for the folder (`Lucent` or `lucent`) and use it everywhere. Windows executors ignore case; others do not.
+- **Does:** install or update the files when needed (with the loading panel), compile the modules, register `getgenv().Lucent`, return the library table.
+- **Does not:** create any window, blur or cursor change. That only happens when you call `Lucent:CreateNavigation`. (The loading panel is the only thing that can appear during a load, and only while installing.)
 
 ## Errors you may see while loading
 
 | Message | Usual cause |
 | ------- | ----------- |
-| `Lucent: failed to compile <module>: ...` | The fetched text is not valid Luau, often a `404: Not Found` page from a wrong `BaseUrl`, or a half-updated local copy. |
-| `readfile` error with a path | `LocalPath` is wrong or the file is missing from your workspace. |
-| `HttpGet` failure | No internet access in the executor, or the URL is blocked. Use a local copy. |
+| `Lucent: could not download manifest.json from ...` | No internet access in the executor, the URL is blocked, or the repository hasn't been updated yet. |
+| `Lucent: manifest.json is for version X but this loader is Y` | GitHub is still set to load an older or newer copy of one of the two files (a push in progress, or a cached response). Try again in a minute. |
+| `Lucent: <file> no response` | The file couldn't be downloaded in three attempts. It's usually a network problem or the file is missing from the repository. |
+| `Lucent: <file> not valid Luau: ...` or `not a PNG image` | The download was an error page or was cut short. Try again. |
+| `Lucent: <file> could not be saved: ...` | The workspace is read-only or full. |
+| `Lucent: failed to compile <module>: ...` | An installed file is damaged. Delete the `LucentLib` folder. |
+| `Lucent: shared.LucentDev is on but <folder>/src/init.lua does not exist` | Dev mode is on but the Lucent files are not at that folder of the workspace. Check the folder name or set `shared.LucentDev = nil`. |

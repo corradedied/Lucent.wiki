@@ -1,6 +1,6 @@
 # Gallery
 
-Screenshots and short recordings of Lucent. Images are hosted by GitHub and come from the repository's `docs/gallery.md`.
+Screenshots and short recordings of Lucent. All media is hosted by GitHub.
 
 ## Window
 

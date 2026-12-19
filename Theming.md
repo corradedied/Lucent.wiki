@@ -41,6 +41,7 @@ You can also pass `Theme = { ... }` to `CreateNavigation`; it is applied before 
 | `SurfaceTransparency` | `0.5` | Panel body transparency. How much of the blurred game shows through. |
 | `Text` | `(240, 243, 248)` | Main text color. |
 | `TextMuted` | `(150, 158, 174)` | Secondary text: subtitles, inactive sub-tabs, arrows. |
+| `Danger` | `(255, 96, 96)` | Text color of risky actions (Buttons with `Dangerous = true`). |
 | `Highlight` | white | Base color of the glass panes and their rims. |
 | `StrokeColor` | white | Panel rim and divider color. |
 | `StrokeTransparency` | `0.45` | Panel rim transparency (a gradient fades it from the top-left corner). |
@@ -75,8 +76,8 @@ You can also pass `Theme = { ... }` to `CreateNavigation`; it is applied before 
 | Key | Default | Description |
 | --- | ------- | ----------- |
 | `TextSize` | `14` | Base size for tab names, panel titles and similar text. |
-| `Font` | `Enum.Font.GothamMedium` | Regular font. |
-| `FontBold` | `Enum.Font.GothamBold` | Bold font (window title, chips). |
+| `Font` | `Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Medium)` | Regular font, a `Font` value. An `Enum.Font` is converted with `Font.fromEnum`. `Theme.Get("Font")` returns a `Font`: set it on a text with `.FontFace`. |
+| `FontBold` | `Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Bold)` | Bold font (window title, chips), a `Font` value. |
 
 ### Blur and backdrop
 
@@ -85,6 +86,7 @@ You can also pass `Theme = { ... }` to `CreateNavigation`; it is applied before 
 | `BlurSize` | `20` | Background blur strength while the menu is open (0 to 56). |
 | `BackdropColor` | `(5, 7, 12)` | Tint laid over the game while the menu is open. |
 | `BackdropTransparency` | `0.72` | Tint transparency. `1` disables the tint. |
+| `DialogBackdropTransparency` | `0.45` | Transparency of the dark layer behind an open [Dialog](Dialogs). |
 
 ### Shadows and glow
 
@@ -95,6 +97,7 @@ You can also pass `Theme = { ... }` to `CreateNavigation`; it is applied before 
 | `ShadowSize` | `0.8` | Blur radius multiplier. |
 | `ShadowOffset` | `8` | Pixels the shadow sits below the panel. |
 | `GlowTransparency` | `0.55` | Glow behind the sub-tab underline and the open-tab indicator. `1` disables. |
+| `NotifyUrgent`, `NotifyWarning`, `NotifyLow` | red, orange, blue | The [notification](Notifications#priorities) priority colors. |
 
 ## What each key affects
 
@@ -103,9 +106,10 @@ You can also pass `Theme = { ... }` to `CreateNavigation`; it is applied before 
 | `Accent` | Panel bloom, logo and halo, open tab rows, indicator, sub-tab underline and glow, accent glass |
 | `Surface*`, `Stroke*`, `Sheen*`, `Tint*`, `Specular*` | Every panel (animated) |
 | `Glass*`, `Highlight` | Tab rows, sub-tabs, option rows, chips |
-| `Text`, `TextMuted` | Titles, tab names, sub-tabs, chips, labels |
+| `GlassInset*`, `Highlight`, `DividerTransparency`, `Accent`, `GlowTransparency` | Dividers (groove, light, and glint). See [Dividers](Dividers#theme-behavior) |
+| `Text`, `TextMuted` | Titles, tab names, sub-tabs, chips, labels, divider text (`TextMuted`) |
 | `Font`, `FontBold` | Tab names, panel titles, sub-tab text, subtitle (`Font`), window title and chips (`FontBold`), labels (`Font`) |
-| `TextSize` | Tab names, panel titles, sub-tab text (one smaller) and chips (three smaller) |
+| `TextSize` | Tab names, panel titles, sub-tab text (one smaller), chips (three smaller), and divider text (two smaller) |
 | `BlurSize`, `Backdrop*` | The blur and backdrop (while the menu is open) |
 | `Shadow*` | Drop shadows |
 | `GlowTransparency` | Glows that are currently showing |
@@ -129,7 +133,7 @@ Theme.Set("SurfaceTransparency", 0.7)
 Theme.Apply({ ShadowTransparency = 1, GlowTransparency = 1, BackdropTransparency = 1 })
 
 -- Different fonts
-Theme.Apply({ Font = Enum.Font.Code, FontBold = Enum.Font.Code })
+Theme.Apply({ Font = Font.fromEnum(Enum.Font.Code), FontBold = Font.fromEnum(Enum.Font.Code) })
 ```
 
 ## Layout metrics

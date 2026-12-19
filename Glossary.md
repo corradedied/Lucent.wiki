@@ -11,7 +11,7 @@
 | **Page** | The frame holding a sub-tab's elements. |
 | **Strip** | The row of sub-tab buttons. |
 | **Container** | The frame you parent elements into (`GetContainer()`). |
-| **Element / component** | Anything you place inside a container: a label, or your own button. |
+| **Element / component** | Anything you place inside a container: a label, a divider, your own button, etc. |
 | **Open / closed** | Whether a tab's panel is logically shown. |
 | **Folded / collapsed (panel)** | A panel whose body is folded into its header. |
 | **Collapsed (window)** | The core window's tab list folded into its header. |
@@ -22,7 +22,8 @@
 | **Chip** | A small inset badge, for example a keybind label. |
 | **Accent** | The highlight color (`Theme` key `Accent`). |
 | **Backdrop** | The dark tint laid over the game while the menu is open. |
-| **Janitor** | Internal helper that collects connections, instances and callbacks and cleans them up together. |
+| **Janitor** | Internal helper that collects connections, instances, threads and callbacks and cleans them up together. |
+| **Quality** | `Lucent:SetQuality("High")` or `("Low")`: Low disables the expensive effects. See [Performance and Quality](Performance-and-Quality#how-much-does-it-save) for what it saves. |
 | **Signal** | Lucent's event class (`Connect`, `Once`, `Disconnect`). |
 | **Snap** | Apply a change instantly (the `animate = false` behavior). |
 | **Preset** | A named `TweenInfo` in `Lucent.Animation.Presets`. |
@@ -30,5 +31,7 @@
 | **Lettered badge** | The fallback icon: the first letter of the name in a rounded outline. |
 | **Executor** | The environment that runs the script, providing functions such as `gethui` and `getcustomasset`. |
 | **Workspace** | The executor's file folder used by `readfile`, `writefile` and `getcustomasset`. |
-| **Cache folder** | Workspace folder for downloaded images (default `Lucent/cache`). |
-| **Unreleased** | Present in the repository's local files and changelog but not yet in a tagged release. |
+| **LucentLib** | The workspace folder Lucent installs itself into: modules, bundled images and the cache. |
+| **Cache folder** | `LucentLib/cache`: where images downloaded from `https://` icon URLs are kept. |
+| **Manifest** | `manifest.json`: the list of files the installer downloads, with their sizes. |
+| **Dev mode** | `shared.LucentDev`: load the local Lucent files with `readfile` instead of installing. |

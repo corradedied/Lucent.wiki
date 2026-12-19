@@ -20,6 +20,7 @@ end)
 
 When the menu **hides**:
 
+0. Whatever floating list or dialog is open (a dropdown list, a keybind's mode menu, a colorpicker dialog, etc.) closes first, so nothing stays on screen over the game.
 1. The core window fades out (0.24s) and its tab list **folds up into the header**.
 2. Every panel fades out, keeping its open and folded state.
 3. The blur and backdrop ease out (0.32s) and the blur effect is then disabled.

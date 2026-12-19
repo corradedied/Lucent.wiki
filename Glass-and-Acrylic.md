@@ -25,7 +25,7 @@ The background blur and dark backdrop that sit behind all panels are described o
 ### Things to know
 
 - **Content is clipped to the panel**, because `CanvasGroup` clips its children. Popups that need to overflow a panel (e.g. future dropdowns) cannot extend past its edges.
-- **The shadow is a separate image** that follows the panel's position, size, layer, visibility and fade. It is drawn from `lucent_glow.png`, so it needs `getcustomasset` (see [Icons and Assets](Icons-and-Assets#bundled-images)).
+- **The shadow is a separate image** that follows the panel's position, size, layer, visibility and fade. It's created from `lucent_glow.png`, so it needs `getcustomasset` (see [Icons and Assets](Icons-and-Assets#bundled-images)).
 - **The rim fades with the panel.** A `UIStroke` on a `CanvasGroup` is not affected by the group's transparency, so Lucent keeps them in sync itself.
 
 ## `Lucent.Glass`

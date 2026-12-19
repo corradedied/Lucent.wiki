@@ -1,17 +1,19 @@
 # Tabs
 
+<img width="237" height="231" alt="image" src="https://github.com/user-attachments/assets/d599739a-6fe0-478b-8ef2-17a1990c6adb" />
+<img width="239" height="557" alt="image" src="https://github.com/user-attachments/assets/8310c728-2dc6-4380-b730-abbc5c501b19" />
+<img width="236" height="43" alt="image" src="https://github.com/user-attachments/assets/1f393f0d-1e94-48c3-8fea-a267e9c993ff" />
+
 A **tab** connects one row in the [core window](Navigation-Window) to one floating **panel**. You create tabs with `window:CreateTab`, fill them through `tab:GetContainer()`, and open or close them from code or by clicking the row.
 
 ```lua
 local combat = window:CreateTab({
 	Name = "Combat",
-	Icon = "Lucent/assets/prism_combat.png",
+	Icon = "lucent/assets/prism_combat.png",
 	IconTint = false,
 	Open = true,
 })
 ```
-
-<img width="239" height="557" alt="image" src="https://github.com/user-attachments/assets/8310c728-2dc6-4380-b730-abbc5c501b19" />
 
 ## Creating a tab
 
@@ -20,7 +22,7 @@ local combat = window:CreateTab({
 | Key | Type | Default | Description |
 | --- | ---- | ------- | ----------- |
 | `Name` | `string` | required | Row label and panel title. |
-| `Icon` | icon source | `nil` | See [Icons and Assets](Icons-and-Assets). `nil` shows a lettered badge made from the first letter of the name. |
+| `Icon` | icon source | `nil` | A Lucide icon name (`"home"`) or any other source. See [Icons and Assets](Icons-and-Assets). `nil` shows a lettered badge made from the first letter of the name. |
 | `IconTint` | `boolean` | `true` | `true`: the icon is tinted with the text color (accent color while the tab is open). `false`: the icon keeps its own colors. |
 | `Open` | `boolean` | `false` | Open the panel right away. |
 
@@ -56,7 +58,8 @@ Signals: `Opened`, `Closed`, `SubTabChanged`. See [Events and Signals](Events-an
 | Method | Description |
 | ------ | ----------- |
 | `GetContainer() -> Frame` | The frame to parent elements into. Elements here appear on **every** sub-tab page. |
-| `CreateLabel(text?, wrap?, size?, visible?) -> Label` **(Unreleased)** | Adds a [Label](Labels) to the container. |
+| `AddLabel(config?) -> Label` | Adds a [Label](Labels) to the container. |
+| `AddDivider(config?) -> Divider` | Adds a [Divider](Dividers) to the container. |
 
 ### Look
 
@@ -132,7 +135,7 @@ Automatic placement always assumes the **default** panel width, so panels you wi
 
 > [!IMPORTANT]
 > - **`Open = true` fires `Opened` before you can listen.** Read `tab:IsOpen()` instead.
-> - **A tab opened while the menu is hidden** reports `IsOpen() == true` but is not drawn until the menu is shown.
+> - **A tab opened while the menu is hidden** reports `IsOpen() == true` but isn't created until the menu is shown.
 > - **An empty tab** opens as just its header. Add something to its container.
 > - **Folding only works while the tab is open.** Re-opening a tab always unfolds it.
 > - **Elements must fill the width yourself.** The container lists children vertically with 4 pixels between them; use `UDim2.new(1, 0, 0, height)` for full-width rows.

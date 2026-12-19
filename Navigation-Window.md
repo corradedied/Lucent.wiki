@@ -1,16 +1,16 @@
 # Navigation Window
 
+<img width="240" height="275" alt="image" src="https://github.com/user-attachments/assets/45248f86-149c-4e14-a68f-e31366d77e38" />
+
 The **navigation window** (class `Window`) is the object returned by `Lucent:CreateNavigation`. It is the core of a Lucent interface: a header with the logo and title, a vertical list of tab rows, and control over visibility, blur, cursor and tab creation.
 
 ```lua
 local window = Lucent:CreateNavigation({ Title = "My Script" })
 ```
 
-<img width="240" height="275" alt="image" src="https://github.com/user-attachments/assets/45248f86-149c-4e14-a68f-e31366d77e38" />
-
 ## Creating the window
 
-`Lucent:CreateNavigation(options?)` builds the window and returns it. It takes **one optional table**; every key is optional, so `Lucent:CreateNavigation()` works too.
+`Lucent:CreateNavigation(options?)` builds the window and returns it. It takes **one optional table**. Every key is optional, so `Lucent:CreateNavigation()` works too.
 
 ```lua
 local window = Lucent:CreateNavigation({
@@ -69,6 +69,25 @@ The last column is the method that changes the same setting after the window exi
 | `Visible` | `boolean` | `true` | Whether the menu starts shown. `false` creates it hidden. | `Show`, `Hide`, `SetVisible` |
 | `Blur` | `boolean` | `true` | Animated background blur while the menu is open. | `SetBlur` |
 | `BlurSize` | `number` | the theme's `BlurSize` (20) | Blur strength for this window. | `SetBlurSize` |
+| `Quality` | `"High"` / `"Low"` | `"High"` | Low turns off the real-time blur, the glass layers, the shadows and the extra search effects. It is global, same as `Lucent:SetQuality`. See [Performance and Quality](Performance-and-Quality) (with the measured saving). | `Lucent:SetQuality` |
+
+#### Elements
+
+| Option | Type | Default | Description | Change later with |
+| ------ | ---- | ------- | ----------- | ----------------- |
+| `RainbowResetsColor` | `boolean` | `false` | When a [Colorpicker](Colorpickers#rainbow)'s rainbow is disabled, its color is restored back to its `Default` instead of staying where the rainbow stopped. | `Lucent.Colorpicker.ResetOnRainbowOff` |
+
+#### Notifications
+
+| Option | Type | Default | Description | Change later with |
+| ------ | ---- | ------- | ----------- | ----------------- |
+| `Notifications` | table | `{}` | All the [notification](Notifications) options in one table, each optional: `Side`, `Cap`, `Priority`, `CloseMethod`, `OnError`. | `Lucent:SetNotifySide`, `SetNotifyCap`, `SetNotifyPriority`, `SetNotifyCloseMethod` |
+
+#### Search
+
+| Option | Type | Default | Description | Change later with |
+| ------ | ---- | ------- | ----------- | ----------------- |
+| `Search` | `boolean` or table | `true` | The global [search bar](Search): docked at the top of the window, a floating pill, or at a set position. `false` disables it. Keys: `Enabled`, `Position`, `AnchorPoint`, `Offset`, `Width`, `Placeholder`, `MaxResults`, `Draggable`, `HighlightDuration`, `FocusKey`. | `window.Search:SetPosition`, `SetEnabled`, `SetPlaceholder`, etc. |
 
 #### Theme
 
@@ -80,11 +99,10 @@ The last column is the method that changes the same setting after the window exi
 
 - **Unknown option names** don't error: Lucent warns (`Lucent: CreateNavigation ignored unknown option "Titel"`) and carries on, which catches typos. Passing anything other than a table or `nil` raises an error.
 - **`LogoSize`** is used as given at creation. `SetLogoSize` clamps to **16 to 96**, so stay inside that range in both places.
-- **`ToggleKey` strings** must be valid `Enum.KeyCode` names. An unknown name silently falls back to **Right Shift** without a warning.
+- **`ToggleKey` strings** must be valid `Enum.KeyCode` names. An unknown name prints a warning and falls back to **Right Shift**.
 - **`Position`** is not clamped, so a position outside the screen is accepted.
 - **`Visible = false`** creates the window hidden: no blur and no cursor change. Reveal it with `window:Show()` or the toggle key.
 - **`Theme` values persist** in the shared theme, and `Lucent.Theme.Reset()` later restores the **library defaults**, not the values you passed here.
-- **Loader settings are not options.** `LocalPath`, `BaseUrl`, `AssetsPath`, `AssetsUrl` and `CacheFolder` belong to the loadstring call. See [Loading Lucent](Loading-Lucent#loader-options).
 
 ### What construction does
 
@@ -108,6 +126,7 @@ The window is as tall as its header plus its tab list. When tabs are added or re
 | `Gui` | `ScreenGui` | The screen GUI holding everything. Also `window:GetGui()`. |
 | `Root` | `CanvasGroup` | The core window's frame (named `Core`). |
 | `Tabs` | `{ Tab }` | Tabs in creation order. Read it; use `CreateTab` and `RemoveTab` to change it. |
+| `Dialogs` | `{ Dialog }` | The [dialogs](Dialogs) that are open. |
 | `Blur` | table | The blur/backdrop controller. Use `SetBlur` and `SetBlurSize` instead of touching it directly. |
 
 Signals: `TabAdded`, `TabRemoved`, `VisibleChanged`, `CollapsedChanged`, `CompactChanged`, `Destroyed`. See [Events and Signals](Events-and-Signals).
@@ -125,7 +144,7 @@ Signals: `TabAdded`, `TabRemoved`, `VisibleChanged`, `CollapsedChanged`, `Compac
 ```lua
 window:SetTitle("Prism")
 window:SetSubtitle("Beta build")
-window:SetLogo("Lucent/assets/prism_logo.png")
+window:SetLogo("lucent/assets/prism_logo.png")
 window:SetLogoSize(48)
 window:SetLogoTint(true)
 ```
@@ -226,15 +245,27 @@ Details, timings and edge cases are on [Menu Visibility, Blur and Cursor](Menu-V
 `config` takes `Name`, `Icon`, `IconTint` and `Open`; each key is described on [Tabs](Tabs#creating-a-tab). A missing or non-string `Name` raises `Lucent: AddTab expects { Name = string, Icon = ... }`.
 
 ```lua
-local tab = window:CreateTab({ Name = "Combat", Icon = 6031094678, Open = true })
+local tab = window:CreateTab({ Name = "Combat", Icon = "swords", Open = true })
 window:RemoveTab(tab) -- fires TabRemoved
 ```
 
 More on tabs: [Tabs](Tabs).
 
+## Dialogs
+
+| Method | Description |
+| ------ | ----------- |
+| `AddDialog(config) -> Dialog` | Opens a modal [dialog](Dialogs). Alias: `CreateDialog`. |
+| `GetDialogs() -> { Dialog }` | The dialogs that're open. |
+| `DismissDialogs(animate?)` | Closes every open dialog (instantly unless `animate` is `true`). |
+
+```lua
+local dialog = window:AddDialog({ Title = "Sure?", Description = "This can't be undone.", FooterButtons = { Yes = { Variant = "Primary" } } })
+```
+
 ## Destroying
 
-`window:Destroy()` destroys every tab, fires `Destroyed`, releases the blur, cursor handling, drag handling and all connections. It is safe to call more than once. Prefer `Lucent:Destroy()` when you are done with the library entirely, because it also clears `getgenv().Lucent`.
+`window:Destroy()` dismisses every open dialog, destroys every tab, fires `Destroyed`, releases the blur, cursor handling, drag handling and all connections, and destroys the window's `ScreenGui`. Prefer `Lucent:Destroy()` when you're done with the library entirely, because it also clears `getgenv().Lucent`.
 
 ## Edge cases and reminders
 

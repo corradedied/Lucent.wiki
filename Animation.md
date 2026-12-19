@@ -22,7 +22,8 @@ Methods that accept it:
 | ------ | ------- |
 | Window | `SetTitle`, `SetSubtitle`, `SetLogo` (3rd argument), `SetLogoSize`, `SetPosition`, `SetWidth`, `SetCompact`, `ToggleCompact`, `SetCollapsed`, `ToggleCollapsed` |
 | Tab | `SetWidth` |
-| Label **(Unreleased)** | `SetText`, `SetSize`, `SetWrap`, `SetVisible` |
+| Label | `SetText`, `SetSize`, `SetWrap`, `SetVisible` |
+| Divider | Theme changes only: its colors and text ease to new theme values (it has no methods that animate) |
 | Icon | `SetSize` |
 
 Others (for example `window:SetVisible`) always use their built-in animation.

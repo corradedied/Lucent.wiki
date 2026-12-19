@@ -1,14 +1,14 @@
 # Sub-Tabs
 
-A tab can hold several **pages**. A strip of **sub-tab buttons** appears under the panel header; clicking one shows its page. The selected button gets a glowing underline that **grows from the center** outward.
+<img width="400" height="400" alt="4" src="https://github.com/user-attachments/assets/091ec89f-83e7-453e-b8a1-58fd1c507dba" />
 
-![Sub-tabs](https://github.com/user-attachments/assets/853166bb-0b5c-4592-ab01-61bb0da9e7b4)
+A tab can hold several **pages**. A strip of **sub-tab buttons** appears under the panel header; clicking one shows its page. The selected button gets a glowing underline that **grows from the center** outward.
 
 ```lua
 local combat = window:CreateTab({ Name = "Combat" })
 
 local aim = combat:AddSubTab({ Name = "Aim" })
-local visuals = combat:AddSubTab({ Name = "Visuals", Icon = "Lucent/assets/prism_eye.png", IconTint = false })
+local visuals = combat:AddSubTab({ Name = "Visuals", Icon = "lucent/assets/prism_eye.png", IconTint = false })
 
 aim:GetContainer()             -- page-specific elements go here
 combat:GetContainer()          -- elements here show on every page
@@ -61,7 +61,8 @@ Order inside a panel is: strip, then shared elements, then the selected page.
 | `Page` | The page `CanvasGroup` (named `Page_<Name>`). Same as `GetContainer()`. |
 | `Selected` | Signal fired when this sub-tab becomes the selected one. |
 | `GetContainer()` | The page frame to parent elements into. |
-| `CreateLabel(text?, wrap?, size?, visible?)` **(Unreleased)** | Adds a [Label](Labels) to this page. |
+| `AddLabel(config?)` | Adds a [Label](Labels) to this page. |
+| `AddDivider(config?)` | Adds a [Divider](Dividers) to this page. |
 | `IsSelected()` | Whether it is the selected page. |
 | `Select()` | Same as `tab:SelectSubTab(subTab)`. |
 | `SetName(name)` | Renames the button and page. |
@@ -82,7 +83,7 @@ The very first selection is instant (nothing to fade out).
 > [!IMPORTANT]
 > - **Signals for the first sub-tab fire early.** The first `AddSubTab` selects itself inside the call, before you hold the `SubTab`. Connect `tab.SubTabChanged` **before** adding sub-tabs if you need to hear it, or read `tab:GetSelectedSubTab()`.
 > - **The strip scrolls horizontally with no scrollbar.** Many sub-tabs simply scroll sideways. Keep the count and the names short.
-> - **Removing a sub-tab destroys its page** and every element parented to it. Labels on that page release themselves automatically.
+> - **Removing a sub-tab destroys its page** and every element parented to it. Labels and dividers on that page release themselves automatically.
 > - **`SelectSubTab("Name")` with an unknown name does nothing** and gives no warning.
 > - **Names are not unique**, and `GetSubTab` returns the first match.
 > - **A tab with no sub-tabs** works exactly as before; it has no strip and uses only its own container.

@@ -1,4 +1,5 @@
 # Dragging and Placement
+<img width="800" height="353" alt="722476331-79d44e9b-c1fd-4e86-a7c1-c77ca4597848" src="https://github.com/user-attachments/assets/7e4afea5-1417-4691-8cb5-85b80648802e" />
 
 How windows move, how they are kept on screen, and where tab panels appear the first time they open.
 

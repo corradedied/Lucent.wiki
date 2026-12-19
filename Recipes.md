@@ -12,17 +12,16 @@ local main = window:CreateTab({ Name = "Main", Open = true })
 ```
 <img width="493" height="103" alt="image" src="https://github.com/user-attachments/assets/4f12b3b5-ffa0-48bb-bf60-ec080e9f8230" />
 
-## 2. Load locally, fall back to GitHub
+## 2. Load with no network after the first run
+
+The first run installs Lucent into the `LucentLib` workspace folder. This reads that copy and only goes to GitHub when the local copy is missing. Delete `LucentLib` to reinstall. See [Loading Lucent](Loading-Lucent#loading-with-no-network-at-all).
 
 ```lua
-local isLocal = isfile("Lucent/src/init.lua")
-local loader, err = loadstring(
-	isLocal and readfile("Lucent/src/init.lua")
+local Lucent = loadstring(
+	isfile("LucentLib/src/init.lua") and readfile("LucentLib/src/init.lua")
 		or game:HttpGet("https://raw.githubusercontent.com/corradedied/Lucent/main/src/init.lua"),
 	"=Lucent"
-)
-assert(loader, err)
-local Lucent = loader(isLocal and { LocalPath = "Lucent/src" } or nil)
+)()
 ```
 
 ## 3. A themed, branded window
@@ -58,10 +57,10 @@ local aim = combat:AddSubTab({ Name = "Aim" })
 local misc = combat:AddSubTab({ Name = "Misc", Select = true })
 ```
 
-## 5. Labels with automatic updates (Unreleased)
+## 5. Labels with automatic updates
 
 ```lua
-local status = misc:CreateLabel("Status: <font color=\"rgb(73,230,133)\">ready</font>")
+local status = misc:AddLabel({ Text = "Status: <font color=\"rgb(73,230,133)\">ready</font>" })
 
 task.spawn(function()
 	while window:IsVisible() do
@@ -80,7 +79,7 @@ local function row(tab, text, callback)
 	local button = Instance.new("TextButton")
 	button.Size = UDim2.new(1, 0, 0, 30)
 	button.AutoButtonColor = false
-	button.Font = Theme.Get("Font")
+	button.FontFace = Theme.Get("Font")
 	button.Text = text
 	button.TextSize = 13
 	button.TextColor3 = Theme.Get("Text")

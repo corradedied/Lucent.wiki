@@ -3,7 +3,7 @@
 Lucent targets **supported Roblox executor environments**. It relies on some executor-only functions and falls back when they are missing. This page lists what it uses, in what order, and what happens without each function.
 
 > [!NOTE]
-> Availability varies between executors. Lucent uses fallbacks wherever it can instead of assuming every executor offers the same functions.
+> Lucent is developed on **[Potassium](https://www.potassium.pro/)** so availability varies between executors. Lucent uses fallbacks wherever it can instead of assuming every executor offers the same functions.
 
 ## Where the interface is parented
 
@@ -26,15 +26,16 @@ Roblox services are fetched through `cloneref` when available (and used directly
 | Function | Used for | If missing |
 | -------- | -------- | ---------- |
 | `loadstring` | Loading Lucent and its modules | Nothing works |
-| `game:HttpGet` | Downloading modules from GitHub | Load from a local folder with `LocalPath` |
-| `readfile` | Reading modules in `LocalPath` mode | Local loading is impossible; use GitHub |
-| `getgenv` | Registering `getgenv().Lucent` and reading `LucentConfig` | `_G` is used instead |
+| `game:HttpGet` | Downloading the files (first run and updates), and `init.lua` on every run | Nothing can be installed |
+| `readfile`, `isfile` | Loading the installed modules, and checking the install is complete | Modules are downloaded on every load (see below) |
+| `writefile`, `makefolder`, `isfolder` | Installing the files, and saving downloaded icons into the cache | Modules are downloaded on every load; URL icons are skipped |
+| `delfile` | Removing files an older version left behind | Old files stay (harmless) |
+| `listfiles` | Regenerating `manifest.json` in `shared.LucentDev` mode | The manifest is not regenerated |
+| `getgenv` | Registering `getgenv().Lucent` | `_G` is used instead |
 | `gethui`, `protect_gui`, `protectgui` | Safe GUI parenting | Falls back as described above |
 | `cloneref` | Wrapping services | Services are used directly |
-| `isfile` | Checking whether a workspace file exists | Local files are treated as missing |
 | `getcustomasset` | Showing local, cached and downloaded images | See below |
-| `writefile`, `makefolder`, `isfolder` | Saving downloaded images into the cache | Downloads are skipped |
-| `request` / `http_request` | Backup HTTP method for image downloads | Only `HttpGet` is tried |
+| `request` / `http_request` | Backup HTTP method for the installer and image downloads | Only `HttpGet` is tried |
 
 ## What is affected without `getcustomasset`
 
@@ -47,14 +48,13 @@ Roblox services are fetched through `cloneref` when available (and used directly
 | Chevron arrows | Work normally (asset id) |
 | Everything else (blur, glass layers, tabs, animation) | Works normally |
 
-## What is affected without `writefile`
+## What is affected without file functions
 
-- HTTPS icon URLs show the badge (they need to be saved first).
-- Bundled images are not downloaded; use `LocalPath` (or `AssetsPath`) so they can be read straight from your workspace.
+Lucent installs itself with `readfile`, `isfile`, `writefile`, `makefolder` and `isfolder`. Without them, it prints a warning and every module is downloaded from GitHub on **every** load, nothing is saved, with no loading panel. The bundled images aren't available (the logo shows a dot, and shadows and glows are not created), and HTTPS icon URLs show the badge because they cannot be saved. See [Loading Lucent](Loading-Lucent#executors-without-file-functions).
 
-## Downloading images
+## Downloading
 
-Lucent first tries `game:HttpGet`. If the result is empty or looks wrong (it starts with `404` or `<`), it tries `request` / `http_request` and accepts only a `200` response with a valid-looking body. Then it creates the cache folders as needed and writes the file.
+The installer and the icon cache first try `game:HttpGet`. If the result is empty or looks wrong (it starts with `404` or `<`), they try `request` / `http_request` and accept only a `200` response with a valid body. The installer also checks what it got (a `.lua` file has to compile and a `.png` has to be an image) and retries each file up to three times.
 
 ## Workspace paths
 
@@ -64,7 +64,8 @@ Lucent first tries `game:HttpGet`. If the result is empty or looks wrong (it sta
 
 ## Environment checklist
 
-- [ ] `loadstring` and either `HttpGet` or `readfile` are available.
+- [ ] `loadstring` and `HttpGet` are available.
 - [ ] `gethui` exists (recommended).
-- [ ] `getcustomasset` + `writefile` exist if you want file/URL icons and the shadows and glows.
-- [ ] Your executor allows HTTP requests to `raw.githubusercontent.com` (or you run from a local folder).
+- [ ] `readfile`, `writefile`, `isfile`, `makefolder` and `isfolder` exist, so Lucent can install itself and load locally.
+- [ ] `getcustomasset` exists if you want the logo, shadows, glows and file/URL icons.
+- [ ] Your executor supports HTTP requests.

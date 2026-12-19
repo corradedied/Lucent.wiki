@@ -9,12 +9,12 @@ Lucent is designed for **supported Roblox executor environments**. At minimum yo
 | Need                                  | Why                                                                 |
 | ------------------------------------- | ------------------------------------------------------------------- |
 | `loadstring`                          | Lucent is loaded as source text                                     |
-| `game:HttpGet` **or** `readfile`      | To download the modules from GitHub, or read them from a local folder |
+| `game:HttpGet`                        | To download Lucent the first time (and when it updates)             |
+| `readfile`, `writefile`, `isfile`, `makefolder`, `isfolder` | So Lucent can install itself and load from disk afterwards |
 | `gethui` (recommended)                | Safest place to parent the interface; there are fallbacks           |
 | `getcustomasset` (recommended)        | Needed for local/downloaded icons and Lucent's own glow, shadow and logo images |
-| `writefile` (+ `makefolder`)          | Needed to download images (URL icons, bundled assets) into the workspace |
 
-Everything except `loadstring` and one way to fetch the files is optional: when a function is missing, the library still loads and the feature that depends on it quietly falls back. The full list is on [Executor Compatibility](Executor-Compatibility).
+Everything except `loadstring` and `HttpGet` is optional. When a function is missing, the library still loads and the feature that depends on it quietly falls back. Without the file functions, Lucent downloads its modules on every load. The full list is on [Executor Compatibility](Executor-Compatibility).
 
 ## Your first window
 
@@ -33,7 +33,7 @@ local misc = window:CreateTab({ Name = "Misc" })
 
 ### What this does
 
-1. `loadstring(...)()` runs Lucent's entry file. **Loading creates nothing on screen.** It returns the library table.
+1. `loadstring(...)()` runs Lucent's entry/loader file. **The first time, it also installs Lucent**: a loading panel at the top of the screen shows the files being downloaded into the `LucentLib` workspace folder, and every later run loads from that folder. Other than that panel, **loading creates nothing on screen.** It returns the library table. See [Loading Lucent](Loading-Lucent).
 2. `Lucent:CreateNavigation({...})` creates the `ScreenGui`, builds the **core window**, and returns it. Every option is optional.
 3. `window:CreateTab({...})` adds a row to the core window **and** builds a hidden panel for that tab. `Open = true` opens the panel right away.
 4. The menu is made visible by default. The toggle key (**Right Shift**) can be used to fade it out and back in.
@@ -60,17 +60,20 @@ The first sub-tab is selected automatically. See [Sub-Tabs](Sub-Tabs).
 
 ## Adding content
 
-Panels are empty until you put something in them. Lucent currently only contains one element, the **Label (Unreleased)**:
+Panels are empty until you put something in them.
 
 ```lua
 -- Shows on every page of the tab
-combat:CreateLabel('[<font color="rgb(73, 230, 133)">Lucent</font>] RichText works by default: <b>bold</b>, <i>italic</i>')
+combat:AddLabel({ Text = '[<font color="rgb(73, 230, 133)">Lucent</font>] RichText works by default: <b>bold</b>, <i>italic</i>' })
 
 -- Shows only on the Aim page
-aim:CreateLabel("Only visible while the Aim page is selected", true, 13)
+aim:AddLabel({ Text = "Only visible while the Aim page is selected", Size = 13 })
+
+-- A divider separates elements; give it text and spacing if you like
+aim:AddDivider({ Text = "Movement", Margin = 6 })
 ```
 
-For everything else (buttons, toggles, rows), build your own from regular Roblox instances and parent them into `tab:GetContainer()` or `subTab:GetContainer()`. The pattern is covered in [Building Custom Elements](Building-Custom-Elements).
+For custom elements, build your own from regular Roblox instances and parent them into `tab:GetContainer()` or `subTab:GetContainer()`. The pattern is covered in [Building Custom Elements](Building-Custom-Elements).
 
 ## Choosing a look
 
