@@ -52,7 +52,7 @@ Others (for example `window:SetVisible`) always use their built-in animation.
 An unknown preset name falls back to `Smooth`.
 
 > [!TIP]
-> Presets are looked up when a tween starts. Replacing one (for example `Lucent.Animation.Presets.Glide = TweenInfo.new(0.25, Enum.EasingStyle.Back)`) changes the feel library-wide for animations that start afterwards.
+> Presets are looked up when a tween starts. Replacing one (for example `Lucent.Animation.Presets.Glide = TweenInfo.new(0.25, Enum.EasingStyle.Back)`) changes the feel library-wide for animations that start afterward.
 
 ## Functions
 
@@ -74,7 +74,7 @@ tween.Completed:Wait()
 
 ### `Animation.Snap(instance, properties)`
 
-Sets the properties immediately, **after cancelling** in-progress tweens on those properties.
+Sets the properties immediately, **after canceling** in-progress tweens on those properties.
 
 ```lua
 Animation.Snap(frame, { Position = UDim2.fromOffset(0, 0) })

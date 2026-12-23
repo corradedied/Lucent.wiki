@@ -3,7 +3,7 @@
 <img width="280" height="384" alt="dividers 2" src="https://github.com/user-attachments/assets/da3419f5-2a60-44d2-857b-67738a3139a8" />
 <img width="253" height="317" alt="dividers 1" src="https://github.com/user-attachments/assets/c1d4fb0e-b368-423e-9c1e-6d0602b4816a" />
 
-A **Divider** adds separation between the elements of a tab or page. It's **purely visual** and has no options to change afterwards with no callbacks, and the only thing you can do with one is create and destroy it.
+A **Divider** adds separation between the elements of a tab or page. It's **purely visual** and has no options to change afterward with no callbacks, and the only thing you can do with one is create and destroy it.
 
 It looks like a groove etched into the glass: a faint dark line with a strip of light just under it, dissolving toward both ends, with a soft glint in the accent color where the light catches it. Give it text and the line splits around it, each half pooling its light next to the text.
 

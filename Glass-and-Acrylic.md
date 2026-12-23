@@ -1,6 +1,6 @@
 # Glass and Acrylic
 
-Roblox has no per-element backdrop blur, so Lucent builds its frosted look from **thin layers** stacked on translucent frames, with one real `BlurEffect` behind the whole menu. This page explains the layers and the public `Lucent.Glass` helpers you can use on your own elements.
+Roblox has no per-element backdrop blur, so Lucent builds its frosted look from **thin layers** stacked on translucent frames, with one real `BlurEffect` behind the whole menu. This page explains the layers and the public `Lucent.Glass` helpers you can use on your own elements. Apple's Liquid Glass is one of the [inspirations](Inspirations) for the look. The layers described here are Lucent's own.
 
 ![Full window](https://github.com/user-attachments/assets/8495bf1a-b0ea-4204-a8ed-9a4311683084)
 

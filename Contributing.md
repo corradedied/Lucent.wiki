@@ -25,7 +25,7 @@ Keep each pull request focused on **one feature or fix** whenever possible.
 
 | Principle | Meaning |
 | --------- | ------- |
-| **Modularity** | Each system has a clear responsibility. |
+| **Modularity** | Each system has a clear responsibility. See [how Lucent follows the Rule of Modularity](Inspirations#how-lucent-follows-the-rule-of-modularity). |
 | **Consistency** | Components share styling, animation and behavior conventions. |
 | **Maintainability** | No needless duplication or tightly coupled components. |
 | **Extensibility** | Adding components and systems is straightforward. |

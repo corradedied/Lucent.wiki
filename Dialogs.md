@@ -15,7 +15,7 @@ local Dialog = window:AddDialog({
     AutoDismiss = true,
     BackgroundDismiss = true,
     FooterButtons = {
-        Cancel = { Title = "Cancel", Variant = "Ghost", Order = 1, Callback = function() print("Cancelled") end },
+        Cancel = { Title = "Cancel", Variant = "Ghost", Order = 1, Callback = function() print("Canceled") end },
         Secondary = { Title = "Secondary", Variant = "Secondary", Order = 2, Callback = function() print("Secondary") end },
         Delete = { Title = "Delete", Variant = "Destructive", Order = 3, Callback = function() print("Deleted") end },
         Confirm = {

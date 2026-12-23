@@ -10,7 +10,7 @@ Lucent is designed for **supported Roblox executor environments**. At minimum yo
 | ------------------------------------- | ------------------------------------------------------------------- |
 | `loadstring`                          | Lucent is loaded as source text                                     |
 | `game:HttpGet`                        | To download Lucent the first time (and when it updates)             |
-| `readfile`, `writefile`, `isfile`, `makefolder`, `isfolder` | So Lucent can install itself and load from disk afterwards |
+| `readfile`, `writefile`, `isfile`, `makefolder`, `isfolder` | So Lucent can install itself and load from disk afterward |
 | `gethui` (recommended)                | Safest place to parent the interface; there are fallbacks           |
 | `getcustomasset` (recommended)        | Needed for local/downloaded icons and Lucent's own glow, shadow and logo images |
 
@@ -99,7 +99,7 @@ Re-running your script is also safe: loading Lucent again automatically destroys
 > [!IMPORTANT]
 > - There is **one navigation window at a time**. Calling `CreateNavigation` again replaces the previous one (and all of its tabs).
 > - Give your own icon image files **unique names** (for example `prism_logo.png`), not generic ones like `logo.png`. See [Icons and Assets](Icons-and-Assets#naming-your-own-icon-files).
-> - `Open = true` and the initial visibility are applied **during** construction, so listeners you connect afterwards will not be affected. Read the state with `tab:IsOpen()` and `window:IsVisible()` instead.
+> - `Open = true` and the initial visibility are applied **during** construction, so listeners you connect afterward will not be affected. Read the state with `tab:IsOpen()` and `window:IsVisible()` instead.
 
 ## Next steps
 

@@ -57,7 +57,7 @@ Every method that changes visuals **animates by default**. Pass `false` as the l
 ```lua
 intro:SetText("New <b>text</b>")
 intro:SetSize(18)
-intro:SetWrap(false)            -- types the overflow backwards, then shows "..."
+intro:SetWrap(false)            -- types the overflow backward, then shows "..."
 intro:SetWrap(not intro.Wrapped) -- toggle
 intro:SetVisible(false)         -- fades out, then stops taking space
 intro:SetVisible(true, false)   -- snaps back
@@ -92,7 +92,7 @@ A label's overall color follows the theme's `Text` key; use `<font color>` for a
 
 With `wrap = false` the label stays on one line and the end is replaced by `...`. Switching between the two modes is animated:
 
-- **Wrapping off**: characters that no longer fit are deleted **backwards**, like backspacing, while the label shrinks one line at a time. Then the ellipsis appears.
+- **Wrapping off**: characters that no longer fit are deleted **backward**, like backspacing, while the label shrinks one line at a time. Then the ellipsis appears.
 - **Wrapping on**: the ellipsis is removed and the hidden characters are **typed back in** while the label grows.
 
 The animation lasts between about 0.22 and 0.9 seconds depending on how many characters move. The label's height follows the characters currently on screen, so the elements below it move with it.

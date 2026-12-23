@@ -75,6 +75,22 @@ Press **Right Shift** to fade the menu in and out. Click a tab row to open its f
 
 ---
 
+## Inspirations
+
+Lucent is its own project, with its own design and its own code. The work below inspired it, but Lucent is not a copy, fork, or port of any of it, and it isn't affiliated with or endorsed by the people and companies named here.
+
+- [Vape V4 for Roblox](https://7granddadpgn.github.io/) by @7granddad
+- [Vape V4 for Minecraft](http://vape.gg/) by Manthe (Manthe Industries, LLC)
+- [Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/liquid-glass) by [Apple Inc.](https://www.apple.com/), with design led by [Alan Dye](https://en.wikipedia.org/wiki/Alan_Dye)
+- [Obsidian](https://github.com/deividcomsono/Obsidian) by [@deividcomsono](https://github.com/deividcomsono/) and [mstudio45](https://mstudio45.com/)
+- [Cascade](https://cascadeui.github.io/Cascade/) by [@biggaboy212](https://github.com/biggaboy212)
+- [Linoria](https://github.com/violin-suzutsuki/LinoriaLib/tree/main) by [@violin-suzutsuki](https://github.com/violin-suzutsuki/)
+- The [Rule of Modularity](https://www.catb.org/~esr/writings/taoup/html/) from *The Art of Unix Programming* by Eric S. Raymond
+
+See [Inspirations](Inspirations) for how Lucent follows the Rule of Modularity.
+
+---
+
 ## Conventions used in this wiki
 
 - Code is **Luau**. You should be comfortable with tables, methods (`obj:Method()`), `function`s, and Roblox `Instance`s.

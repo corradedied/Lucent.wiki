@@ -53,3 +53,4 @@
 **Project**
 - [Contributing](Contributing)
 - [Gallery](Gallery)
+- [Inspirations](Inspirations)
