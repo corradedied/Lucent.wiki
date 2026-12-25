@@ -60,6 +60,7 @@ The definitions use only `export type` aliases, so the file is also valid if you
 | `LucentAnimation`, `LucentAnimationPreset` | Animation helpers and preset names |
 | `LucentGlass`, `LucentGlassHandle`, `LucentGlassOptions`, `LucentChipOptions` | Glass helpers |
 | `LucentIcons`, `LucentIcon`, `LucentIconSource`, `LucentIconSpec`, `LucentIconProperties` | Icon system |
+| `LucentEffects`, `LucentNativeBlur`, `LucentParticles`, `LucentDepthKind`, and their options | [Effects](Effects) |
 | `LucentBlur`, `LucentChevron` | Blur controller and chevron |
 | `LucentSignal<T...>`, `LucentConnection` | Events |
 | `LucentToggleKey` | `Enum.KeyCode`, `string` or `false` |

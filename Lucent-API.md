@@ -15,8 +15,9 @@ The first run installs Lucent and shows a loading panel; see [Loading Lucent](Lo
 | `Version` | `string` | The library's version string. |
 | `Theme` | table | Shared colors, transparencies, fonts and sizes. See [Theming](Theming). |
 | `Icons` | table | Icon resolver, name registry and the icon object. See [Icons and Assets](Icons-and-Assets). |
-| `Animation` | table | Tween presets plus `To`, `Snap` and `SetText`. See [Animation](Animation). |
-| `Glass` | table | `Apply`, `Interactive`, `Chip` and `FadeDivider` for custom elements. See [Glass and Acrylic](Glass-and-Acrylic). |
+| `Animation` | table | Tween presets plus `To`, `Snap`, and `SetText`. See [Animation](Animation). |
+| `Glass` | table | `Apply`, `Interactive`, `Chip`, and `FadeDivider` for custom elements. See [Glass and Acrylic](Glass-and-Acrylic). |
+| `Effects` | table | `Blur`, `Particles`, and `Depth`: native effects for custom elements. See [Effects](Effects). |
 | `Assets` | table | The built-in Lucent images: `Path(name)` is their workspace path, `Get(name)` a content id. See [Icons and Assets](Icons-and-Assets#bundled-images). |
 | `Label` | class | `Label.new(parent, config)`. See [Labels](Labels). |
 | `Dropdown` | class | `Dropdown.new(parent, config)` and `Dropdown.Divider(title)`. See [Dropdowns](Dropdowns). |

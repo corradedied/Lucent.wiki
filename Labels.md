@@ -90,7 +90,7 @@ A label's overall color follows the theme's `Text` key; use `<font color>` for a
 
 ## Wrapping and the typing animation
 
-With `wrap = false` the label stays on one line and the end is replaced by `...`. Switching between the two modes is animated:
+With `wrap = false` the label stays on one line and the end is replaced by `...`. Toggling between the two modes is animated:
 
 - **Wrapping off**: characters that no longer fit are deleted **backward**, like backspacing, while the label shrinks one line at a time. Then the ellipsis appears.
 - **Wrapping on**: the ellipsis is removed and the hidden characters are **typed back in** while the label grows.

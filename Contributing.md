@@ -38,7 +38,8 @@ Keep each pull request focused on **one feature or fix** whenever possible.
 | `src/init.lua` | Entry point and module loader |
 | `src/Core` | Window, tabs, panels, sub-tabs, chevron |
 | `src/Elements` | Components (`Label`, `Divider`, `Toggle`, `Slider`, `Dropdowns`, etc.) |
-| `src/Systems` | Animation, acrylic, blur, glass, shadow, theme, signals, cleanup, dragging, cursor, config, services, container |
+| `src/Systems/Effects` | Native effects: blur, particles and inset shadows. Elements use these and never create `UIBlur`, `ParticleEmitter2D` or `UIShadow` themselves |
+| `src/Systems` | Animation, acrylic, glass, shadow, theme, signals, cleanup, dragging, cursor, config, services, container |
 | `src/Assets` | Icon resolution, executor file helpers, textures |
 | `assets` | Bundled images |
 | `Example.lua` | Runnable example of the current API |

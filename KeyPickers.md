@@ -4,7 +4,7 @@
 <img width="255" height="280" alt="keybinds 1" src="https://github.com/user-attachments/assets/3dacb983-11dc-4fed-8425-e7e9bab2d129" />
 <img width="800" height="119" alt="keypickers" src="https://github.com/user-attachments/assets/f177af2b-9aea-4ad4-89b9-75f461034e64" />
 
-A **KeyPicker** is a small key badge that **chains onto** a toggle, button, or label and turns a key (or a mouse button) into a quick action. It sits on the right of the row, next to the switch.
+A **KeyPicker** is a small key badge that **chains onto** a toggle, button, or label and turns a key (or a mouse button) into a quick action. It sits on the right of the row, next to the toggle.
 
 Click the badge, then press a key to bind it (`Escape` cancels. `MB2` and `MB3` work, a plain left click cancels). **Right click** the badge to open a menu with the modes and, at the bottom, **Remove**, which unbinds the key.
 

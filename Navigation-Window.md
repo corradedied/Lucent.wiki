@@ -67,7 +67,7 @@ The last column is the method that changes the same setting after the window exi
 | Option | Type | Default | Description | Change later with |
 | ------ | ---- | ------- | ----------- | ----------------- |
 | `Visible` | `boolean` | `true` | Whether the menu starts shown. `false` creates it hidden. | `Show`, `Hide`, `SetVisible` |
-| `Blur` | `boolean` | `true` | Animated background blur while the menu is open. | `SetBlur` |
+| `Blur` | `boolean`, `"Auto"`, `"Native"`, or `"Screen"` | `true` (`"Auto"`) | Background blur while the menu is open. See [the modes](Menu-Visibility-Blur-and-Cursor#background-blur-and-backdrop). | `SetBlur` |
 | `BlurSize` | `number` | the theme's `BlurSize` (20) | Blur strength for this window. | `SetBlurSize` |
 | `Quality` | `"High"` / `"Low"` | `"High"` | Low turns off the real-time blur, the glass layers, the shadows and the extra search effects. It is global, same as `Lucent:SetQuality`. See [Performance and Quality](Performance-and-Quality) (with the measured saving). | `Lucent:SetQuality` |
 
@@ -214,7 +214,7 @@ window:SetCompact(true)  -- text fades out, tab icons center, the window narrows
 | `IsVisible() -> boolean` | Current state. |
 | `SetToggleKey(key)` | `Enum.KeyCode`, its name as a string, or `false` to disable the hotkey. |
 | `GetToggleKey() -> Enum.KeyCode?` | The current key, or `nil` when disabled. |
-| `SetBlur(enabled, size?)` | Turns the background blur on or off. A `size` also overrides the strength. |
+| `SetBlur(enabled, size?)` | Turns the background blur on or off, or picks its mode (`"Auto"`, `"Native"`, `"Screen"`). A `size` also overrides the strength. |
 | `SetBlurSize(size)` | Overrides the blur strength; `nil` goes back to the theme's `BlurSize`. |
 | `SetUnlockCursor(enabled)` / `GetUnlockCursor()` | Whether the mouse is unlocked and shown while the menu is open. |
 

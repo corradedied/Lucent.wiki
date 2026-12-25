@@ -1,6 +1,6 @@
 # Glass and Acrylic
 
-Roblox has no per-element backdrop blur, so Lucent builds its frosted look from **thin layers** stacked on translucent frames, with one real `BlurEffect` behind the whole menu. This page explains the layers and the public `Lucent.Glass` helpers you can use on your own elements. Apple's Liquid Glass is one of the [inspirations](Inspirations) for the look. The layers described here are Lucent's own.
+Lucent builds its frosted look from **thin layers** stacked on translucent frames, and Roblox's native [`UIBlur` and `ParticleEmitter2D`](Effects). This page explains the layers and the public `Lucent.Glass` helpers you can use on your own elements. Apple's Liquid Glass is one of the [inspirations](Inspirations) for the look. The layers described here are Lucent's own.
 
 ![Full window](https://github.com/user-attachments/assets/8495bf1a-b0ea-4204-a8ed-9a4311683084)
 
@@ -10,6 +10,7 @@ Every panel (the core window and each tab panel) is a `CanvasGroup`, which lets 
 
 | Layer | Theme key | What it looks like |
 | ----- | --------- | ------------------ |
+| Blur | `BlurStrength`, `BlurColor`, `BlurTransparency` | A `UIBlur` that puts what is behind the panel out of focus ([not drawn in live games yet](Effects#uiblur-is-not-live-yet)) |
 | Fill | `Surface`, `SurfaceTransparency` | Translucent body; the blurred game shows through |
 | Sheen | `SheenTransparency` | White light pooling in the top-left corner |
 | Tint | `TintTransparency`, `Accent` | A faint accent bloom in the bottom-right corner |

@@ -17,17 +17,18 @@ The name is not case-sensitive (`"low"` works). Any other name is an error that 
 
 | | High (default) | Low |
 | - | -------------- | --- |
-| Background blur | A `BlurEffect` eases in while the menu is open | **Off.** No `BlurEffect` is made, the dark backdrop still fades in |
+| Background blur | A `UIBlur` on the panels in front and a `BlurEffect` while the menu is open | **Off.** No `BlurEffect` is created, the dark backdrop still fades in |
 | Panels (window, tab panels, notifications, dialogs, keybind menu) | Sheen, tint and specular layers on top of the fill | **Left out**, fill and rim only |
 | Rows and chips (buttons, toggles, inputs, tabs and so on) | Sheen layer and gradient rim, hover and press are animated | **No sheen and no rim**, hover and press change at once |
-| Shadows | Soft drop shadows | **Off** |
+| Shadows | Soft drop shadows, and inset shadows inside elements | **Off** |
+| Particles | Faint dust in notifications, dialogs and the loading panel | **Off** |
 | Search jump effect | Glow, ring, light band, ripples and a spinning gradient | **Ring and one glow only**, nothing spins |
 
 Everything works the same no matter the quality - only the look changes. Low is flatter.
 
 ## How much does it save?
 
-Measured in a real Roblox client with `tools/QualityBenchmark.lua`: one window, 400 elements (toggles, sliders, buttons and inputs), a 2560x1369 window, High and Low taken in turns (6 rounds of 3.5 seconds each) so that drift cancels out. The test evironment is a fast desktop that runs the empty game at about 290 FPS.
+Measured with version 0.8.0 in a real Roblox client with `tools/QualityBenchmark.lua`: one window, 400 elements (toggles, sliders, buttons and inputs), a 2560x1369 window, High and Low taken in turns (6 rounds of 3.5 seconds each) so that drift cancels out. The test evironment is a fast desktop that runs the empty game at about 290 FPS.
 
 | | High | Low | Change |
 | - | ---: | ---: | ---: |
@@ -48,6 +49,9 @@ What to take from it:
 - **GPU time goes down by roughly 7% to 14%** here. Run to run it moves by a few percent, so read it as "a bit less than a tenth", not as an exact figure.
 - **The frame rate barely changes in this environment**, because at about 290 FPS, the frame is limited by the CPU and the engine, not by drawing Lucent. If the frame is not waiting for the GPU, drawing less cannot make it faster. A different or low-end computer, especially one with an integrated GPU, a high resolution or a game that is already heavy on the GPU, spends a bigger share of the frame on the blur and the layers, so it's where Low helps most. **No figure for a low-end device was measured**, so none is promised here.
 - Low is not free of cost either: nothing is added, but the switch itself touches every layer once.
+
+> [!NOTE]
+> These numbers are from before 0.9.0 added particles, inset shadows and `UIBlur`. The cost of `UIBlur` can't be measured until [Roblox draws it in live games](Effects#uiblur-is-not-live-yet).
 
 ### Measure it on your own system and environment
 

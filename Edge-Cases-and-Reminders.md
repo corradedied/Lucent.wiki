@@ -33,7 +33,7 @@ Everything that tends to surprise people, in one place. Each item links to the p
 >
 > 16. **The toggle key ignores processed input** (e.g. typing in a TextBox) and supports a single key only. An invalid key name prints a warning and falls back to Right Shift. ([Menu Visibility](Menu-Visibility-Blur-and-Cursor#the-toggle-key))
 > 17. **The blur effect is placed in `Lighting`** and can be seen by the game. The ScreenGui is protected as far as the executor allows.
-> 18. **Blur and backdrop tint are independent.** Disable the tint with `BackdropTransparency = 1`.
+> 18. **Blur and backdrop tint are independent.** Disable the tint with `BackdropTransparency = 1`. `Blur = "Native"` shows no blur until Roblox draws `UIBlur` in live games. ([Effects](Effects#uiblur-is-not-live-yet))
 > 19. **While the menu is open, Lucent overrides the game's mouse settings each frame.** Use `UnlockCursor = false` if your script controls the mouse.
 > 20. **A tab opened while the menu is hidden** is open but not created until the menu shows.
 

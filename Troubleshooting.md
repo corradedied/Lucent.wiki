@@ -44,6 +44,8 @@ Those images are installed with the library (`LucentLib/assets`) and need `getcu
 
 ## No blur
 
+- `Blur = "Native"`: Roblox [doesn't draw `UIBlur` in live games yet](Effects#uiblur-is-not-live-yet). Use `true` or `"Screen"`.
+- Quality is `"Low"`.
 - `Blur = false`, `SetBlur(false)` or a blur size of `0`.
 - The game removed the effect (Lucent recreates it the next time the menu toggles).
 - Remember the dark tint is a separate setting (`BackdropTransparency`).

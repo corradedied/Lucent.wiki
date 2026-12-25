@@ -2,7 +2,7 @@
 
 <img width="350" height="400" alt="toggles" src="https://github.com/user-attachments/assets/b204d0ca-8bb0-43ba-868d-a3a4740eea75" />
 
-A **Toggle** changes between two opposing states (yes/no, true/false), usually to switch a feature on or off. It's a glass row with the name on the left and a **switch** (or a **checkbox**) on the right. Only the switch or the checkbox can be pressed, not the rest of the row. The switch knob slides and widens while pressed. The checkbox draws its check mark.
+A **Toggle** changes between two opposing states (yes/no, true/false), usually to switch a feature on or off. It's a glass row with the name on the left and a **switch** (or a **checkbox**) on the right. The switch knob slides and widens while pressed. The checkbox draws its check mark.
 
 ## Creating toggles
 

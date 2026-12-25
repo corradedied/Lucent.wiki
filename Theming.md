@@ -83,12 +83,15 @@ You can also pass `Theme = { ... }` to `CreateNavigation`; it is applied before 
 
 | Key | Default | Description |
 | --- | ------- | ----------- |
-| `BlurSize` | `20` | Background blur strength while the menu is open (0 to 56). |
-| `BackdropColor` | `(5, 7, 12)` | Tint laid over the game while the menu is open. |
+| `BlurStrength` | `"Heavy"` | Strength of the `UIBlur` behind the panels: `"Light"`, `"Medium"`, or `"Heavy"`. |
+| `BlurColor` | white | Tints what the `UIBlur` blurs. White leaves it as it is. |
+| `BlurTransparency` | `0` | `1` hides the `UIBlur`. |
+| `BlurSize` | `20` | Strength of the full-screen blur (0 to 56). `0` turns every blur off. |
+| `BackdropColor` | `(5, 7, 12)` | Tint over the game while the menu is open. |
 | `BackdropTransparency` | `0.72` | Tint transparency. `1` disables the tint. |
 | `DialogBackdropTransparency` | `0.45` | Transparency of the dark layer behind an open [Dialog](Dialogs). |
 
-### Shadows and glow
+### Shadows, glow and particles
 
 | Key | Default | Description |
 | --- | ------- | ----------- |
@@ -96,6 +99,8 @@ You can also pass `Theme = { ... }` to `CreateNavigation`; it is applied before 
 | `ShadowTransparency` | `0.55` | `1` disables the shadows. |
 | `ShadowSize` | `0.8` | Blur radius multiplier. |
 | `ShadowOffset` | `8` | Pixels the shadow sits below the panel. |
+| `InsetShadowTransparency` | `0.35` | The [inset shadows](Effects#depth) inside toggles, knobs, buttons, menus, and dialogs. `1` disables. |
+| `ParticleTransparency` | `0.55` | The dust in notifications, dialogs and the loading panel. `1` disables. |
 | `GlowTransparency` | `0.55` | Glow behind the sub-tab underline and the open-tab indicator. `1` disables. |
 | `NotifyUrgent`, `NotifyWarning`, `NotifyLow` | red, orange, blue | The [notification](Notifications#priorities) priority colors. |
 
@@ -112,6 +117,8 @@ You can also pass `Theme = { ... }` to `CreateNavigation`; it is applied before 
 | `TextSize` | Tab names, panel titles, sub-tab text (one smaller), chips (three smaller), and divider text (two smaller) |
 | `BlurSize`, `Backdrop*` | The blur and backdrop (while the menu is open) |
 | `Shadow*` | Drop shadows |
+| `InsetShadowTransparency`, `ShadowColor` | Inset shadows |
+| `ParticleTransparency` | Particles |
 | `GlowTransparency` | Glows that are currently showing |
 
 > [!NOTE]

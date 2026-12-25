@@ -34,6 +34,7 @@
 - [Icons and Assets](Icons-and-Assets)
 - [Animation](Animation)
 - [Glass and Acrylic](Glass-and-Acrylic)
+- [Effects](Effects)
 - [Performance and Quality](Performance-and-Quality)
 
 **Behavior**

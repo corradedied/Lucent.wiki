@@ -38,6 +38,7 @@ Press **Right Shift** to fade the menu in and out. Click a tab row to open its f
 | Add tabs, pages and text                         | [Tabs](Tabs), [Sub-Tabs](Sub-Tabs), [Labels](Labels), [Buttons](Buttons), [Toggles](Toggles), [Inputs](Inputs), [Sliders](Sliders), [Dropdowns](Dropdowns), [KeyPickers](KeyPickers), [Colorpickers](Colorpickers), [Dependency Boxes](Dependency-Boxes), [Dividers](Dividers), [Images](Images), [Notifications](Notifications), [Dialogs](Dialogs), [Settings](Settings), [Search](Search) |
 | Use icons, logos and custom images               | [Icons and Assets](Icons-and-Assets)                        |
 | Change colors, fonts, glass strength, shadows    | [Theming](Theming)                                          |
+| Use the blur and particles on my own frames | [Effects](Effects)                                      |
 | Build my own buttons, toggles and rows           | [Building Custom Elements](Building-Custom-Elements)        |
 | Avoid the common traps                           | [Edge Cases and Reminders](Edge-Cases-and-Reminders)        |
 | Fix something that is not working                | [Troubleshooting](Troubleshooting)                          |
@@ -66,7 +67,8 @@ Press **Right Shift** to fade the menu in and out. Click a tab row to open its f
 - **Images**: a static picture (asset, link or custom asset) with tint, transparency, cropping, scaling and a height.
 - **Settings tables**: every element is created from a table, for example `tab:AddButton({ Text = "Go", Func = go })`, so options are named and optional.
 - **Tooltips**: elements with a `Tooltip` setting show a small glass label next to the cursor after a short hover.
-- **Animated acrylic background**: a `BlurEffect` plus a dark backdrop tint ease in when the menu opens and out when it closes.
+- **Acrylic background**: a blur and a dark backdrop tint ease in when the menu opens and out when it closes.
+- **Native effects**: panels are ready for Roblox's `UIBlur`, faint `ParticleEmitter2D` dust drifts in notifications and dialogs, and inset `UIShadow`s give elements depth. See [Effects](Effects).
 - **Glass surfaces**: panels, tab rows, sub-tabs and option rows share one layered look (fill, sheen, specular edge, rim, shadow, glow).
 - **Theme system**: one shared table of colors, transparencies, fonts and sizes. Change a key and the interface re-applies itself instantly.
 - **Icon system**: asset ids, `getcustomasset` results, workspace files, HTTPS URLs, registered names and sprite sheets, with an automatic lettered-badge fallback.
